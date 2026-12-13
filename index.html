@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bang – see it on your wall</title>
+<meta name="claude:search" content="A one-painting web page for a Big Bang artwork by Gabriele Maquignaz with a 3D view and an augmented reality button that hangs the framed painting on your own wall at real size. Dark gallery look with a red accent, artwork details and buttons to ask about the work on WhatsApp. Similar to View in Your Room or View in My Room on art shops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171717;--ink:#f3f1ee;--mute:#b5b0a8;--red:#e3261c;--line:#2a2a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+header img{height:38px;width:auto;display:block}
+header span{color:var(--red);font-weight:600;font-size:13px;letter-spacing:.06em;white-space:nowrap}
+@media(max-width:420px){header img{height:30px}header span{font-size:11px}}
+</style>
+<header><div class="wrap"><img src="signature-light.png" alt="G. Maquignaz"><span>BOUTIQUE ART GALLERY</span></div></header>
+
+<style>
+.hero{position:relative;background:radial-gradient(circle at 50% 40%,#2a2826 0,#0d0d0d 70%)}
+model-viewer{width:100%;height:min(68vh,640px);min-height:380px;display:block;--poster-color:transparent;background:transparent}
+.arbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 22px;min-height:48px;font:600 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap}
+.arbtn small{font-weight:500;opacity:.85}
+.arbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nofar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:var(--mute);padding:10px 16px;border-radius:12px;font-size:14px;text-align:center;width:min(92%,420px);display:none}
+.hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
+</style>
+<section class="hero">
+<model-viewer id="mv" src="painting.glb" poster="poster.jpg" alt="Big Bang by Gabriele Maquignaz, black and red burst around a slit and bullet hole, in a black floating frame"
+ ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+ camera-controls touch-action="pan-y" camera-orbit="0deg 90deg auto" min-camera-orbit="-60deg 40deg auto" max-camera-orbit="60deg 140deg auto"
+ shadow-intensity="0.6" exposure="1.05" environment-image="neutral" interaction-prompt="none">
+ <button slot="ar-button" class="arbtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M2 8V2h6M22 8V2h-6M2 16v6h6M22 16v6h-6"/></g></svg>See it on your wall <small>· Vedilo a casa tua</small></button>
+</model-viewer>
+<div class="nofar" id="nofar">Open this page on your phone to hang the painting on your wall.</div>
+</section>
+<p class="hint">Drag to turn the painting. On a phone, tap the red button and point the camera at a wall.</p>
+
+<style>
+.info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;padding-block:36px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr);gap:24px}}
+h1{margin:0 0 6px;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600}
+.by{color:var(--mute);margin:0 0 20px}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--mute)}dd{margin:0}
+.sample{margin:14px 0 0;color:var(--mute);font-size:13px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.ask h2{margin:0;font-size:20px;font-weight:600}
+.ask p{margin:0;color:var(--mute);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;gap:10px;min-height:48px;border-radius:8px;text-decoration:none;font-weight:600}
+.wa{background:var(--red);color:#fff}
+.ghost{border:1px solid #4a4a4a}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section class="wrap info">
+<div>
+<h1>Big Bang</h1>
+<p class="by">Gabriele Maquignaz · 2023</p>
+<dl>
+<dt>Size</dt><dd>80 × 80 cm, in a black floating frame</dd>
+<dt>Technique</dt><dd>Mixed media, shot on canvas</dd>
+<dt>Series</dt><dd>Big Bang: the birth of space-time</dd>
+<dt>Where to see it</dt><dd>Boutique Art Gallery, Breuil-Cervinia</dd>
+</dl>
+<p class="sample">Demo: title, size and technique are sample details, to be confirmed with the artist.</p>
+</div>
+<div class="ask">
+<h2>Ask about this work</h2>
+<p>Price, availability and worldwide shipping, answered by the gallery.</p>
+<a class="btn wa" href="https://wa.me/393391371001?text=Hello%2C%20I%27m%20interested%20in%20the%20painting%20%22Big%20Bang%22%20(2023)%20by%20Gabriele%20Maquignaz." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>Message on WhatsApp</a>
+<a class="btn ghost" href="tel:+393391371001">Call +39 339 137 1001</a>
+<a class="btn ghost" href="https://www.gabrielemaquignaz.com" target="_blank" rel="noopener">More works by Gabriele</a>
+</div>
+</section>
+
+<style>
+.steps{border-top:1px solid var(--line);padding-block:30px}
+.steps h2{margin:0 0 16px;font-size:20px;font-weight:600}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.steps ol{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--panel);border-radius:10px;padding:16px;color:var(--mute);font-size:15px}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
+</style>
+<section class="wrap steps">
+<h2>How it works</h2>
+<ol>
+<li><b>Tap the red button</b>Your phone asks to use the camera. Nothing to download.</li>
+<li><b>Point at a wall</b>Move the phone slowly until the painting appears at its real size.</li>
+<li><b>Walk around it</b>Step back, take a photo, then ask the gallery about it.</li>
+</ol>
+</section>
+<footer><div class="wrap"><span>Boutique Art Gallery · Piazza Guida Maquignaz 13, 11021 Breuil-Cervinia (AO)</span><span>Atelier · Valtournenche, by appointment</span></div></footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const mv=document.getElementById('mv'), note=document.getElementById('nofar');
+  mv.addEventListener('load',()=>{ if(!mv.canActivateAR) note.style.display='block'; });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') note.style.display='block'; });
+}
+</script>
+</body>
+</html>
