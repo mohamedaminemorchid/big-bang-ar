@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Test AR – animale</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:#e9e6e0;color:#221a14;font:17px/1.45 -apple-system,system-ui,sans-serif}
+p{margin:0;padding:16px 20px;padding-top:max(16px,env(safe-area-inset-top))}
+model-viewer{flex:1;width:100%;min-height:0}
+button{position:absolute;left:20px;right:20px;bottom:max(24px,env(safe-area-inset-bottom));padding:16px;border:0;border-radius:12px;background:#221a14;color:#fff;font:600 18px/1.2 inherit;font-family:inherit}
+</style></head><body>
+<p><strong>Test tecnico.</strong> Modello inventato: non è un'opera di Gabriele Maquignaz.</p>
+<model-viewer src="test-animal.glb" ios-src="test-animal.usdz" alt="Modello di prova: animale marrone lucido con le corna" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" camera-controls touch-action="pan-y" camera-orbit="35deg 72deg 105%" shadow-intensity="1">
+<button slot="ar-button">Vedilo sul tuo tavolo</button>
+</model-viewer></body></html>
