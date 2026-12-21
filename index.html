@@ -34,10 +34,15 @@ model-viewer{width:100%;height:min(68vh,640px);min-height:380px;display:block;--
 .arbtn small{font-weight:500;opacity:.85}
 .arbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .nofar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:var(--mute);padding:10px 16px;border-radius:12px;font-size:14px;text-align:center;width:min(92%,420px);display:none}
+#burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+.replay{position:absolute;right:14px;top:14px;z-index:3;background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #444;border-radius:999px;padding:8px 14px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:40px}
 .hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
 </style>
 <section class="hero">
-<model-viewer id="mv" src="painting-v2.glb" poster="poster.jpg" alt="Big Bang by Gabriele Maquignaz, black and red burst around a slit and bullet hole, in a black floating frame"
+<canvas id="burst" aria-hidden="true"></canvas>
+<button class="replay" id="replay" type="button">↻ Big Bang</button>
+<model-viewer id="mv" class="pre" src="painting-v3.glb" poster="poster.jpg" alt="Big Bang by Gabriele Maquignaz, black and red burst around a slit and bullet hole, in a black floating frame"
  ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
  camera-controls touch-action="pan-y" camera-orbit="0deg 90deg auto" min-camera-orbit="-60deg 40deg auto" max-camera-orbit="60deg 140deg auto"
  shadow-intensity="0.6" exposure="1.05" environment-image="neutral" interaction-prompt="none">
@@ -110,6 +115,32 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
   const mv=document.getElementById('mv'), note=document.getElementById('nofar');
   mv.addEventListener('load',()=>{ if(!mv.canActivateAR) note.style.display='block'; });
   mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') note.style.display='block'; });
+  // Big Bang entrance: a burst of paint, then the painting appears and turns to show its relief
+  const cv=document.getElementById('burst'), cx=cv.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cols=['#e3261c','#ff3b1f','#111','#1a1a1a','#f3f1ee','#c81e14'];
+  function bang(){
+    if(reduce){ mv.classList.remove('pre'); return; }
+    mv.classList.add('pre'); mv.cameraOrbit='28deg 82deg auto'; mv.jumpCameraToGoal();
+    const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; cx.setTransform(d,0,0,d,0,0);
+    const W=r.width,H=r.height, ox=W/2, oy=H*0.48, ps=[];
+    for(let i=0;i<260;i++){ const a=Math.random()*Math.PI*2, v=2+Math.random()**1.6*16;
+      ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.85,r:1+Math.random()**3*9,c:cols[i%cols.length],l:1}); }
+    let t=0; const flash=performance.now();
+    (function step(){
+      cx.clearRect(0,0,W,H); t++;
+      const f=Math.max(0,1-(performance.now()-flash)/220); if(f>0){cx.fillStyle=`rgba(255,240,220,${f*.8})`;cx.beginPath();cx.arc(ox,oy,60+(1-f)*140,0,7);cx.fill();}
+      for(const p of ps){ p.x+=p.vx; p.y+=p.vy; p.vx*=.94; p.vy=p.vy*.94+.12; p.l-=.011;
+        if(p.l>0){ cx.globalAlpha=Math.min(1,p.l*1.6); cx.fillStyle=p.c; cx.beginPath(); cx.ellipse(p.x,p.y,p.r*(1+Math.hypot(p.vx,p.vy)*.12),p.r,Math.atan2(p.vy,p.vx),0,7); cx.fill(); } }
+      cx.globalAlpha=1;
+      if(t===14){ mv.classList.remove('pre'); }
+      if(t===40){ mv.cameraOrbit='-12deg 92deg auto'; }
+      if(t===120){ mv.cameraOrbit='0deg 90deg auto'; }
+      if(t<130) requestAnimationFrame(step); else cx.clearRect(0,0,W,H);
+    })();
+  }
+  mv.interpolationDecay=600;
+  mv.addEventListener('load',bang,{once:true});
+  document.getElementById('replay').addEventListener('click',bang);
 }
 </script>
 </body>
