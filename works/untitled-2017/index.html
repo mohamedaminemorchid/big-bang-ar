@@ -48,6 +48,17 @@ model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity 
 .slot{border:1px dashed #555;border-radius:10px;padding:22px;color:var(--mute);text-align:center;margin-top:24px}
 .replay{background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #444;border-radius:999px;padding:8px 14px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:40px}
 .nofar{z-index:4;color:var(--ink);background:#141414;border:1px solid #333}.nofar a,.nofar button{color:#ffd98a;font:inherit;font-weight:600;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer}
+.camgo.camgo{display:block;width:100%;background:var(--red);color:#fff;border-radius:999px;padding:12px 18px;min-height:48px;font-size:16px;text-decoration:none;margin-bottom:8px}
+.cam{position:fixed;inset:0;z-index:50;background:#000;color:#fff}.cam[hidden],.cam [hidden]{display:none!important}
+.cam .stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+.cam video,.cam .wallphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .art{position:absolute;left:50%;top:50%;will-change:transform}
+.cam .bar{position:absolute;left:0;right:0;display:flex;gap:8px;padding:12px;align-items:center;justify-content:space-between}
+.cam .top{top:0;padding-top:max(12px,env(safe-area-inset-top))}.cam .low{bottom:0;flex-wrap:wrap;justify-content:center;padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(0,0,0,.6)}
+.cam button{background:rgba(0,0,0,.65);color:#fff;border:1px solid #666;border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.cam .snap{background:var(--red);border-color:var(--red)}.cam label{flex:1 0 100%;text-align:center;font-size:15px}.cam input[type=range]{width:100%;height:36px;accent-color:var(--red)}
+.cam .cmsg{position:absolute;left:18px;right:18px;top:22%;background:#141414;border:1px solid #444;border-radius:12px;padding:18px;text-align:center}
+.cam .cmsg input{margin-top:12px;max-width:100%}
 .hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
 </style>
 <section class="hero">
@@ -64,6 +75,12 @@ model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity 
 </model-viewer>
 <div class="nofar" id="nofar">Open this page on your phone to hang the painting on your wall.</div>
 </section>
+<div class="cam" id="camera" role="dialog" aria-label="See it with your camera" data-src="poster.jpg" data-width="42.0" data-height="52.0" data-shape="rectangle" data-frame="own" hidden>
+<div class="stage"><video muted playsinline></video><img class="wallphoto" alt="" hidden><canvas class="art"></canvas></div>
+<div class="bar top"><button type="button" class="close">✕ Close</button><button type="button" class="level">Centre</button></div>
+<div class="cmsg" hidden>The camera did not open. Allow the camera for this site, or choose a photo of your wall.<br><input class="pick" type="file" accept="image/*" aria-label="Photo of your wall"></div>
+<div class="bar low"><label><span class="dlabel"></span><input class="dist" type="range" min="0.6" max="6" step="0.1" value="2"></label><button type="button" class="snap">Take a photo</button></div>
+</div>
 <p class="hint">Drag to turn the painting. On a phone, tap the red button and point the camera at a wall.</p>
 
 
@@ -130,10 +147,14 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
 {
   const mv=document.getElementById('mv'), note=document.getElementById('nofar');
   const wait=document.getElementById('wait'), burst=''==='yes';
-  if(/Android/i.test(navigator.userAgent)) note.innerHTML='This phone could not open AR.<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Install or update Google Play Services for AR</a>, then <button type="button" id="retry">try again</button>.<br>If the Play Store says your phone is not compatible, you can still turn the painting in 3D here.';
-  else if(/iPhone|iPad/i.test(navigator.userAgent)) note.textContent='AR is not available here. Open this page in Safari.';
-  const retry=document.getElementById('retry'); if(retry) retry.addEventListener('click',()=>location.reload());
-  const checkAR=n=>{ if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
+  const ua=navigator.userAgent, android=/Android/i.test(ua), phone=android||/iPhone|iPad/i.test(ua), arBtn=document.querySelector('.arbtn');
+  const memo={get:()=>{try{return sessionStorage.getItem('no-ar')}catch{return null}},set:v=>{try{v?sessionStorage.setItem('no-ar',v):sessionStorage.removeItem('no-ar')}catch{}}};
+  if(phone) note.innerHTML='<button type="button" class="camgo" id="camgo">See it with your camera</button>This phone has no full AR, so the size is approximate.'
+    +(android?'<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Install or update Google Play Services for AR</a> or <button type="button" id="retry">try AR again</button>':'<br>For full AR, open this page in Safari.');
+  const noAR=()=>{ note.style.display='block'; if(phone){ arBtn.style.display='none'; memo.set('1'); } };
+  const checkAR=n=>{ if(memo.get()) noAR(); else if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
+  document.getElementById('retry')?.addEventListener('click',()=>{ memo.set(''); location.reload(); });
+  let view; document.getElementById('camgo')?.addEventListener('click',async()=>{ view??=(await import('../../engine/camera.js')).cameraView(document.getElementById('camera')); view.open(); });
   mv.addEventListener('load',()=>{ wait.hidden=true; checkAR(8); });
   // No 3D here, a failed download or no progress for 20 seconds: show the photo instead
   const photo=()=>{ if(mv.loaded) return; wait.hidden=true; document.getElementById('fallback').hidden=false; };
@@ -143,7 +164,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
   mv.addEventListener('progress',()=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); });
   mv.addEventListener('load',()=>{ clearTimeout(stuck); document.getElementById('fallback').hidden=true; });
   mv.addEventListener('progress',e=>{ wait.textContent='Loading the painting… '+Math.round(e.detail.totalProgress*100)+'%'; });
-  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') note.style.display='block'; });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') noAR(); });
   // Big Bang entrance: a burst of paint, then the painting appears and turns to show its relief
   const cv=document.getElementById('burst'), cx=cv.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const cols=['#e3261c','#ff3b1f','#111','#1a1a1a','#f3f1ee','#c81e14'];
