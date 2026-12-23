@@ -47,6 +47,7 @@ model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity 
 .fallback{position:absolute;inset:0;margin:auto;max-width:80%;max-height:70%;z-index:1}
 .slot{border:1px dashed #555;border-radius:10px;padding:22px;color:var(--mute);text-align:center;margin-top:24px}
 .replay{background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #444;border-radius:999px;padding:8px 14px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:40px}
+.nofar{z-index:4;color:var(--ink);background:#141414;border:1px solid #333}.nofar a,.nofar button{color:#ffd98a;font:inherit;font-weight:600;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer}
 .hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
 </style>
 <section class="hero">
@@ -129,8 +130,11 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
 {
   const mv=document.getElementById('mv'), note=document.getElementById('nofar');
   const wait=document.getElementById('wait'), burst=''==='yes';
-  if(/iPhone|iPad|Android/i.test(navigator.userAgent)) note.textContent='AR is not available in this browser. Open this page in Safari (iPhone) or Chrome (Android).';
-  mv.addEventListener('load',()=>{ wait.hidden=true; if(!mv.canActivateAR) note.style.display='block'; });
+  if(/Android/i.test(navigator.userAgent)) note.innerHTML='This phone could not open AR.<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Install or update Google Play Services for AR</a>, then <button type="button" id="retry">try again</button>.<br>If the Play Store says your phone is not compatible, you can still turn the painting in 3D here.';
+  else if(/iPhone|iPad/i.test(navigator.userAgent)) note.textContent='AR is not available here. Open this page in Safari.';
+  const retry=document.getElementById('retry'); if(retry) retry.addEventListener('click',()=>location.reload());
+  const checkAR=n=>{ if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
+  mv.addEventListener('load',()=>{ wait.hidden=true; checkAR(8); });
   // No 3D here, a failed download or no progress for 20 seconds: show the photo instead
   const photo=()=>{ if(mv.loaded) return; wait.hidden=true; document.getElementById('fallback').hidden=false; };
   let stuck=setTimeout(photo,20000);
