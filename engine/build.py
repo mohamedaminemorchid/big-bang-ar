@@ -62,13 +62,23 @@ def check(folder):
     if info["shape"] not in ("rectangle", "round"):
         raise Problem("'shape' must be rectangle or round.")
     info["frame"] = raw.get("frame", "").lower() or "none"
-    if info["frame"] not in ("none", *model.FRAMES):
-        raise Problem("'frame' must be one of: none, " + ", ".join(model.FRAMES) + ".")
+    if info["frame"] not in ("none", "own", *model.FRAMES):
+        raise Problem("'frame' must be one of: none, own, " + ", ".join(model.FRAMES) + ".")
     if info["shape"] == "round" and raw.get("diameter_cm"):
         info["width_cm"] = info["height_cm"] = number(raw, "diameter_cm")
     else:
         info["width_cm"], info["height_cm"] = number(raw, "width_cm"), number(raw, "height_cm")
     info["depth_cm"] = number(raw, "depth_cm", 4.0)
+    info["frame_cm"] = []
+    if info["frame"] == "own":
+        if info["shape"] != "rectangle":
+            raise Problem("'frame: own' works only with rectangle paintings.")
+        part = [number({"frame_width_cm": x.strip()}, "frame_width_cm") for x in re.split(r"[;\s]+", raw.get("frame_width_cm", "").strip()) if x.strip(" ,")]
+        if len(part) not in (1, 4):
+            raise Problem("'frame: own' needs 'frame_width_cm': one number, or four for left, top, right and bottom, like 5.6 5.4 5.6 6")
+        info["frame_cm"] = part * 4 if len(part) == 1 else part
+        if info["frame_cm"][0] + info["frame_cm"][2] > .9 * info["width_cm"] or info["frame_cm"][1] + info["frame_cm"][3] > .9 * info["height_cm"]:
+            raise Problem("'frame_width_cm' is too large for this painting.")
     info["demo"] = raw.get("demo", "yes").lower() not in ("no", "false")
     info["paint_burst"] = raw.get("paint_burst", "yes").lower() not in ("no", "false")
 
@@ -129,9 +139,9 @@ def size_text(i):
 def write_page(slug, info, video, cfg, out):
     kind, address = player(info, video)
     hello = f'Hello, I\'m interested in "{info["title"]}"' + (f' ({info["year"]})' if info["year"] else "") + f' by {info["artist"]}.'
-    v = {**cfg, **info, "size": size_text(info), "framed": info["frame"] != "none", "whatsapp_text": quote(hello),
+    v = {**cfg, **info, "size": size_text(info), "framed": info["frame"] not in ("none", "own"), "own_frame": info["frame"] == "own", "whatsapp_text": quote(hello),
          "phone_link": re.sub(r"[^\d+]", "", cfg.get("phone", "")), "video_kind": kind, "video_src": address,
-         "video_slot": info["demo"] and not kind, "burst": "yes" if info["paint_burst"] else "",
+         "video_slot": info["demo"] and not kind and info["paint_burst"], "burst": "yes" if info["paint_burst"] else "",
          "byline": info["artist"] + (f" · {info['year']}" if info["year"] else "")}
     (out / "index.html").write_text(fill("page.html", v), encoding="utf-8")
 
@@ -169,7 +179,7 @@ def main():
             info, front, sides, video, notes = check(folder)
             out = works / slug; out.mkdir(exist_ok=True)
             h = hashlib.sha256((ENGINE / "model.py").read_bytes())
-            h.update(json.dumps([info[k] for k in ("width_cm", "height_cm", "depth_cm", "shape", "frame")]).encode())
+            h.update(json.dumps([info[k] for k in ("width_cm", "height_cm", "depth_cm", "shape", "frame", "frame_cm")]).encode())
             for p in sorted(folder.iterdir()):
                 if p.suffix.lower() in PHOTO:
                     h.update(p.name.encode() + p.read_bytes())

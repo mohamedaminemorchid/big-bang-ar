@@ -16,7 +16,8 @@ shape: rectangle
 width_cm:
 height_cm:
 depth_cm: 4
-# none, black, white or wood
+# none, black, white or wood. Or own, when the real frame is in the photo: then width_cm and height_cm
+# include the frame, and you add frame_width_cm: left top right bottom, like 5.6 5.4 5.6 6
 frame: none
 where:
 video:

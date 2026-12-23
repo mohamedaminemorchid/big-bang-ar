@@ -10,7 +10,7 @@ try:
 except ImportError:
     pass
 
-COLOR_PX, NORMAL_PX, ROUGH_PX = 2048, 1536, 512
+COLOR_PX, NORMAL_PX, ROUGH_PX = 3072, 1536, 512   # the photo is never enlarged
 GLOW = 0.14                                  # keeps colours readable in dark rooms
 FRAMES = {"black": (.02, .02, .02), "white": (.85, .85, .83), "wood": (.32, .17, .08)}
 
@@ -83,7 +83,7 @@ def relief_from_photo(front):
     """Estimated relief from one photo: brush strokes and canvas grain."""
     g = gray(front).astype(np.float32) / 255
     h = cv2.GaussianBlur(g - cv2.GaussianBlur(g, (0, 0), 14), (0, 0), 1.1) + .4 * (g - cv2.GaussianBlur(g, (0, 0), 2.2))
-    return to_normal(-cv2.Sobel(h, cv2.CV_32F, 1, 0) * 3.2, cv2.Sobel(h, cv2.CV_32F, 0, 1) * 3.2)
+    return to_normal(-cv2.Sobel(h, cv2.CV_32F, 1, 0) * 2.3, cv2.Sobel(h, cv2.CV_32F, 0, 1) * 2.3)
 
 
 def roughness(front):
@@ -131,6 +131,47 @@ class Mesh:
                     nor.append((float(m[0]), float(m[1]), 0))
                 uvs.append((.5 + x / (2 * a), .5 - y / (2 * b)))
             self.quad(pts, nor, uvs if uv == "face" else None)
+
+
+# Cross-section of a carved frame: (how far in from the edge, height), as parts of its width and depth
+PROFILE = [(0, .84), (.07, .97), (.2, 1), (.42, .95), (.6, .82), (.7, .7), (.8, .74), (.9, .74), (1, .62)]
+
+
+def build_own_frame(w_cm, h_cm, depth_cm, frame_cm):
+    """A painting whose own frame is in the photo: the frame is raised and the canvas sits inside it."""
+    W, H, D = w_cm / 100, h_cm / 100, depth_cm / 100
+    l, t, r, b = (v / 100 for v in frame_cm)
+    m = Mesh("Painting", "paint")
+    uv = lambda x, y: (x / W + .5, .5 - y / H)
+    def corners(k):                                     # rectangle at part k of the way in: BL BR TR TL
+        x0, x1, y0, y1 = -W / 2 + l * k, W / 2 - r * k, -H / 2 + b * k, H / 2 - t * k
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    out = [(0, -1), (1, 0), (0, 1), (-1, 0)]            # which way each side faces: bottom right top left
+    width = [b, r, t, l]
+    def tilt(i, side):                                  # smooth light across the carved profile
+        a, c = PROFILE[max(i - 1, 0)], PROFILE[min(i + 1, len(PROFILE) - 1)]
+        g = (c[1] - a[1]) * D / ((c[0] - a[0]) * width[side])
+        v = np.array([out[side][0] * g, out[side][1] * g, 1.0])
+        return tuple(float(q) for q in v / np.linalg.norm(v))
+    for i in range(len(PROFILE) - 1):
+        (k0, z0), (k1, z1) = PROFILE[i], PROFILE[i + 1]
+        A, B = corners(k0), corners(k1)
+        for s in range(4):
+            q = [A[s], A[(s + 1) % 4], B[(s + 1) % 4], B[s]]
+            z = [z0 * D, z0 * D, z1 * D, z1 * D]
+            m.quad([(*xy, zz) for xy, zz in zip(q, z)], [tilt(i, s)] * 2 + [tilt(i + 1, s)] * 2, [uv(*xy) for xy in q])
+    canvas, lip, edge = .3 * D, PROFILE[-1][1] * D, PROFILE[0][1] * D
+    I, near, A, inside = corners(1), corners(.97), corners(0), corners(.03)
+    m.quad([(*xy, canvas) for xy in I], [(0, 0, 1)] * 4, [uv(*xy) for xy in I])
+    for s in range(4):
+        n = (s + 1) % 4
+        m.quad([(*I[s], canvas), (*I[n], canvas), (*I[n], lip), (*I[s], lip)], [(-out[s][0], -out[s][1], 0)] * 4,
+               [uv(*near[s]), uv(*near[n]), uv(*near[n]), uv(*near[s])])
+        m.quad([(*A[s], 0), (*A[n], 0), (*A[n], edge), (*A[s], edge)], [(*out[s], 0)] * 4,
+               [uv(*inside[s]), uv(*inside[n]), uv(*inside[n]), uv(*inside[s])])
+    back = Mesh("Back", "canvas")
+    back.quad([(*xy, 0) for xy in A], [(0, 0, -1)] * 4)
+    return [m, back]
 
 
 def build(w_cm, h_cm, depth_cm, shape, frame):
@@ -272,7 +313,8 @@ def jpg(img, q):
 def make(front, sides, info, out):
     """Writes model.glb, model.usdz and poster.jpg. Returns a note on how the relief was made."""
     w, h = info["width_cm"], info["height_cm"]
-    color, ref = fit(front, w, h, COLOR_PX), fit(front, w, h, NORMAL_PX)
+    big = max(1024, min(COLOR_PX, max(front.shape[:2])))
+    color, ref = fit(front, w, h, big), fit(front, w, h, NORMAL_PX)
     normal, note = None, "relief estimated from one photo"
     if len(sides) == 4:
         normal, bad = relief_from_light(ref, sides)
@@ -282,7 +324,7 @@ def make(front, sides, info, out):
         normal = relief_from_photo(ref)
     r = roughness(fit(front, w, h, ROUGH_PX)); z = np.zeros_like(r)
     tex = {"color": jpg(color, 88), "normal": jpg(normal, 88), "rough": jpg(cv2.merge([z, r, z]), 85), "rough_gray": jpg(cv2.merge([r, r, r]), 85)}
-    meshes = build(w, h, info["depth_cm"], info["shape"], info["frame"])
+    meshes = build_own_frame(w, h, info["depth_cm"], info["frame_cm"]) if info["frame"] == "own" else build(w, h, info["depth_cm"], info["shape"], info["frame"])
     write_glb(os.path.join(out, "model.glb"), meshes, tex, info["frame"])
     write_usdz(os.path.join(out, "model.usdz"), meshes, tex, info["frame"])
     open(os.path.join(out, "poster.jpg"), "wb").write(jpg(fit(front, w, h, 900), 82))

@@ -17,6 +17,8 @@ Step 2 shows a red cross in **Actions** until the photo from step 3 is there. Th
 | `light-left.jpg`, `light-right.jpg`, `light-top.jpg`, `light-bottom.jpg` | For real relief | Keep the phone still and move one lamp to each side |
 | `video.mp4` | No | The video of the shot, up to 60 MB, or a YouTube link in `info.txt` |
 
+If the painting has its own special frame, photograph it with the frame and use `frame: own` in `info.txt`.
+
 iPhone `.heic` photos work too. Everything in this repository is public, including the original photos.
 
 ## Before going live

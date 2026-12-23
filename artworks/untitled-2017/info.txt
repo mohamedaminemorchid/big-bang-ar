@@ -1,0 +1,18 @@
+title: Untitled
+artist: Gabriele Maquignaz
+year: 2017
+technique:
+series:
+shape: rectangle
+# Measured with a phone, frame included
+width_cm: 42
+height_cm: 52
+frame: own
+frame_width_cm: 5.6 5.4 5.5 6.2
+# Estimated: how far the frame stands out from the wall
+depth_cm: 4
+where:
+video:
+description: A mask-like face with dripping paint, in a painted frame
+demo: yes
+paint_burst: no
