@@ -131,7 +131,13 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
   const wait=document.getElementById('wait'), burst='yes'==='yes';
   if(/iPhone|iPad|Android/i.test(navigator.userAgent)) note.textContent='AR is not available in this browser. Open this page in Safari (iPhone) or Chrome (Android).';
   mv.addEventListener('load',()=>{ wait.hidden=true; if(!mv.canActivateAR) note.style.display='block'; });
-  mv.addEventListener('error',e=>{ if(e.detail.type==='loadfailure'){ wait.hidden=true; document.getElementById('fallback').hidden=false; } });
+  // No 3D here, a failed download or no progress for 20 seconds: show the photo instead
+  const photo=()=>{ if(mv.loaded) return; wait.hidden=true; document.getElementById('fallback').hidden=false; };
+  let stuck=setTimeout(photo,20000);
+  if(!document.createElement('canvas').getContext('webgl2')) photo();
+  mv.addEventListener('error',photo);
+  mv.addEventListener('progress',()=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); });
+  mv.addEventListener('load',()=>{ clearTimeout(stuck); document.getElementById('fallback').hidden=true; });
   mv.addEventListener('progress',e=>{ wait.textContent='Loading the painting… '+Math.round(e.detail.totalProgress*100)+'%'; });
   mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') note.style.display='block'; });
   // Big Bang entrance: a burst of paint, then the painting appears and turns to show its relief
