@@ -82,8 +82,8 @@ def relief_from_light(front, sides):
 def relief_from_photo(front):
     """Estimated relief from one photo: brush strokes and canvas grain."""
     g = gray(front).astype(np.float32) / 255
-    h = cv2.GaussianBlur(g - cv2.GaussianBlur(g, (0, 0), 14), (0, 0), 1.1) + .4 * (g - cv2.GaussianBlur(g, (0, 0), 2.2))
-    return to_normal(-cv2.Sobel(h, cv2.CV_32F, 1, 0) * 2.3, cv2.Sobel(h, cv2.CV_32F, 0, 1) * 2.3)
+    h = cv2.GaussianBlur(g - cv2.GaussianBlur(g, (0, 0), 14), (0, 0), 1.1) + .2 * (g - cv2.GaussianBlur(g, (0, 0), 2.2))
+    return to_normal(-cv2.Sobel(h, cv2.CV_32F, 1, 0) * 1.25, cv2.Sobel(h, cv2.CV_32F, 0, 1) * 1.25)
 
 
 def roughness(front):
@@ -161,14 +161,14 @@ def build_own_frame(w_cm, h_cm, depth_cm, frame_cm):
             z = [z0 * D, z0 * D, z1 * D, z1 * D]
             m.quad([(*xy, zz) for xy, zz in zip(q, z)], [tilt(i, s)] * 2 + [tilt(i + 1, s)] * 2, [uv(*xy) for xy in q])
     canvas, lip, edge = .3 * D, PROFILE[-1][1] * D, PROFILE[0][1] * D
-    I, near, A, inside = corners(1), corners(.97), corners(0), corners(.03)
+    I, near, A, inside = corners(1), corners(.8), corners(0), corners(.4)   # the paint is mirrored over each edge
     m.quad([(*xy, canvas) for xy in I], [(0, 0, 1)] * 4, [uv(*xy) for xy in I])
     for s in range(4):
         n = (s + 1) % 4
         m.quad([(*I[s], canvas), (*I[n], canvas), (*I[n], lip), (*I[s], lip)], [(-out[s][0], -out[s][1], 0)] * 4,
-               [uv(*near[s]), uv(*near[n]), uv(*near[n]), uv(*near[s])])
+               [uv(*near[s]), uv(*near[n]), uv(*I[n]), uv(*I[s])])
         m.quad([(*A[s], 0), (*A[n], 0), (*A[n], edge), (*A[s], edge)], [(*out[s], 0)] * 4,
-               [uv(*inside[s]), uv(*inside[n]), uv(*inside[n]), uv(*inside[s])])
+               [uv(*inside[s]), uv(*inside[n]), uv(*A[n]), uv(*A[s])])
     back = Mesh("Back", "canvas")
     back.quad([(*xy, 0) for xy in A], [(0, 0, -1)] * 4)
     return [m, back]
