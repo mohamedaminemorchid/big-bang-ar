@@ -1,0 +1,9 @@
+# Used on every page. Change it here once.
+# QR codes are made from "site": print them only when this is the final address.
+site: https://mohamedaminemorchid.github.io/big-bang-ar
+gallery: Boutique Art Gallery
+address: Piazza Guida Maquignaz 13, 11021 Breuil-Cervinia (AO)
+atelier: Valtournenche, by appointment
+whatsapp: 393391371001
+phone: +39 339 137 1001
+website: https://www.gabrielemaquignaz.com

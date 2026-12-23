@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See it on your wall</title>
+{{#demo}}<meta name="robots" content="noindex,nofollow">{{/demo}}
+{{#only}}<meta http-equiv="refresh" content="0;url=works/{{only}}/">{{/only}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0d0d0d;color:#f3f1ee;font:16px/1.55 Montserrat,system-ui,sans-serif}
+main,header{max-width:1100px;margin:0 auto;padding:18px}header img{height:38px;display:block}
+h1{font-size:clamp(26px,5vw,38px);font-weight:600;margin:12px 0 20px}a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:#171717;border-radius:10px;padding:12px;text-decoration:none}.card:focus-visible{outline:3px solid #fff}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:10px}.card b{font-weight:600;display:block}.card span{color:#b5b0a8;font-size:14px}
+</style>
+</head>
+<body>
+<header><img src="signature-light.png" alt="{{gallery}}"></header>
+<main>
+{{#only}}<p><a href="works/{{only}}/">Open the artwork</a></p>{{/only}}
+{{#many}}<h1>See it on your wall</h1><div class="grid"><!--CARDS--></div>{{/many}}
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+numpy>=1.26
+opencv-python-headless>=4.9,<5
+pillow>=10
+pillow-heif>=0.16
+qrcode>=7.4
+usd-core>=24.5

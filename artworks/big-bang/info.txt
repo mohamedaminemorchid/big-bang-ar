@@ -1,0 +1,15 @@
+title: Big Bang
+artist: Gabriele Maquignaz
+year: 2023
+technique: Mixed media, shot on canvas
+series: Big Bang: the birth of space-time
+shape: rectangle
+width_cm: 80
+height_cm: 80
+depth_cm: 4
+frame: black
+where: Boutique Art Gallery, Breuil-Cervinia
+video:
+description: Black and red burst around a slit and a bullet hole
+demo: yes
+paint_burst: yes

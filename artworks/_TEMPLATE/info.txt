@@ -1,0 +1,26 @@
+# Copy this folder, give it the artwork's name (small letters and -, like big-bang-rosso), and fill this in.
+# Then add the photos:
+#   front.jpg         needed: straight, sharp, cropped to the edges of the painting
+#   light-left.jpg    these 4 give real relief: same position as front, lamp from each side
+#   light-right.jpg
+#   light-top.jpg
+#   light-bottom.jpg
+#   video.mp4         optional: the video of the shot (or put a YouTube link below)
+title:
+artist: Gabriele Maquignaz
+year:
+technique:
+series:
+# rectangle or round. For round, write diameter_cm instead of width_cm and height_cm
+shape: rectangle
+width_cm:
+height_cm:
+depth_cm: 4
+# none, black, white or wood
+frame: none
+where:
+video:
+description:
+# yes = hidden from search and marked as a demo. no = finished
+demo: yes
+paint_burst: yes

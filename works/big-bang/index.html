@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bang – see it on your wall</title>
+<meta name="description" content="Big Bang by Gabriele Maquignaz, 80 × 80 cm. See it on your own wall at its real size.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171717;--ink:#f3f1ee;--mute:#b5b0a8;--red:#e3261c;--line:#2a2a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+header img{height:38px;width:auto;display:block}
+.up{text-transform:uppercase}
+.demo{background:#3a2a08;color:#ffd98a;font-size:14px;text-align:center;padding:8px 18px}
+header span{color:var(--red);font-weight:600;font-size:13px;letter-spacing:.06em;white-space:nowrap}
+@media(max-width:420px){header img{height:30px}header span{font-size:11px}}
+</style>
+<header><div class="wrap"><img src="../../signature-light.png" alt="Gabriele Maquignaz"><span class="up">Boutique Art Gallery</span></div></header>
+<div class="demo">Demo. Details are not confirmed by the artist.</div>
+
+<style>
+.hero{position:relative;background:radial-gradient(circle at 50% 40%,#2a2826 0,#0d0d0d 70%)}
+model-viewer{width:100%;height:min(68vh,640px);min-height:380px;display:block;--poster-color:transparent;background:transparent}
+.arbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 22px;min-height:48px;font:600 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap}
+.arbtn small{font-weight:500;opacity:.85}
+.arbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nofar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:var(--mute);padding:10px 16px;border-radius:12px;font-size:14px;text-align:center;width:min(92%,420px);display:none}
+#burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+.tools{position:absolute;right:14px;top:14px;z-index:3;display:flex;gap:8px}
+.film{position:absolute;inset:0;z-index:5;background:#000;display:flex}.film[hidden]{display:none}
+#screen{flex:1;display:flex}#screen>*{width:100%;height:100%;border:0;object-fit:contain}.film .replay{position:absolute;right:14px;top:14px}
+.wait{position:absolute;inset:0;margin:auto;height:1.6em;text-align:center;color:var(--mute);z-index:1}
+.fallback{position:absolute;inset:0;margin:auto;max-width:80%;max-height:70%;z-index:1}
+.slot{border:1px dashed #555;border-radius:10px;padding:22px;color:var(--mute);text-align:center;margin-top:24px}
+.replay{background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #444;border-radius:999px;padding:8px 14px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:40px}
+.hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
+</style>
+<section class="hero">
+<canvas id="burst" aria-hidden="true"></canvas>
+<img class="fallback" id="fallback" src="poster.jpg" alt="" hidden>
+<p class="wait" id="wait" role="status">Loading the painting…</p>
+<div class="tools"><button class="replay" id="replay" type="button">↻ Big Bang</button></div>
+
+<model-viewer id="mv" class="pre" src="model.glb" ios-src="model.usdz" alt="Big Bang by Gabriele Maquignaz. Black and red burst around a slit and a bullet hole"
+ ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+ camera-controls touch-action="pan-y" camera-orbit="0deg 90deg auto" min-camera-orbit="-60deg 40deg auto" max-camera-orbit="60deg 140deg auto"
+ shadow-intensity="0.6" exposure="1.05" environment-image="neutral" interaction-prompt="none">
+ <button slot="ar-button" class="arbtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M2 8V2h6M22 8V2h-6M2 16v6h6M22 16v6h-6"/></g></svg>See it on your wall <small>· Vedilo a casa tua</small></button>
+</model-viewer>
+<div class="nofar" id="nofar">Open this page on your phone to hang the painting on your wall.</div>
+</section>
+<p class="hint">Drag to turn the painting. On a phone, tap the red button and point the camera at a wall.</p>
+
+<div class="wrap"><div class="slot">Space for the video of the shot that made this painting</div></div>
+
+<style>
+.info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;padding-block:36px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr);gap:24px}}
+h1{margin:0 0 6px;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600}
+.by{color:var(--mute);margin:0 0 20px}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--mute)}dd{margin:0}
+.sample{margin:14px 0 0;color:var(--mute);font-size:13px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.ask h2{margin:0;font-size:20px;font-weight:600}
+.ask p{margin:0;color:var(--mute);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;gap:10px;min-height:48px;border-radius:8px;text-decoration:none;font-weight:600}
+.wa{background:var(--red);color:#fff}
+.ghost{border:1px solid #4a4a4a}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section class="wrap info">
+<div>
+<h1>Big Bang</h1>
+<p class="by">Gabriele Maquignaz · 2023</p>
+<dl>
+<dt>Size</dt><dd>80 × 80 cm, in a black floating frame</dd>
+<dt>Technique</dt><dd>Mixed media, shot on canvas</dd>
+<dt>Series</dt><dd>Big Bang: the birth of space-time</dd>
+<dt>Where to see it</dt><dd>Boutique Art Gallery, Breuil-Cervinia</dd>
+</dl>
+<p class="sample">Title, size and technique are sample details, to be confirmed with the artist.</p>
+</div>
+<div class="ask">
+<h2>Ask about this work</h2>
+<p>Price, availability and worldwide shipping, answered by the gallery.</p>
+<a class="btn wa" href="https://wa.me/393391371001?text=Hello%2C%20I%27m%20interested%20in%20%22Big%20Bang%22%20%282023%29%20by%20Gabriele%20Maquignaz." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>Message on WhatsApp</a>
+<a class="btn ghost" href="tel:+393391371001">Call +39 339 137 1001</a>
+<a class="btn ghost" href="https://www.gabrielemaquignaz.com" target="_blank" rel="noopener">More works by Gabriele Maquignaz</a>
+</div>
+</section>
+
+<style>
+.steps{border-top:1px solid var(--line);padding-block:30px}
+.steps h2{margin:0 0 16px;font-size:20px;font-weight:600}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.steps ol{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--panel);border-radius:10px;padding:16px;color:var(--mute);font-size:15px}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
+</style>
+<section class="wrap steps">
+<h2>How it works</h2>
+<ol>
+<li><b>Tap the red button</b>Your phone asks to use the camera. Nothing to download.</li>
+<li><b>Point at a wall</b>Move the phone slowly until the painting appears at its real size.</li>
+<li><b>Walk around it</b>Step back, take a photo, then ask the gallery about it.</li>
+</ol>
+</section>
+<footer><div class="wrap"><span>Boutique Art Gallery · Piazza Guida Maquignaz 13, 11021 Breuil-Cervinia (AO)</span><span>Atelier · Valtournenche, by appointment</span></div></footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const mv=document.getElementById('mv'), note=document.getElementById('nofar');
+  const wait=document.getElementById('wait'), burst='yes'==='yes';
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent)) note.textContent='AR is not available in this browser. Open this page in Safari (iPhone) or Chrome (Android).';
+  mv.addEventListener('load',()=>{ wait.hidden=true; if(!mv.canActivateAR) note.style.display='block'; });
+  mv.addEventListener('error',e=>{ if(e.detail.type==='loadfailure'){ wait.hidden=true; document.getElementById('fallback').hidden=false; } });
+  mv.addEventListener('progress',e=>{ wait.textContent='Loading the painting… '+Math.round(e.detail.totalProgress*100)+'%'; });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') note.style.display='block'; });
+  // Big Bang entrance: a burst of paint, then the painting appears and turns to show its relief
+  const cv=document.getElementById('burst'), cx=cv.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cols=['#e3261c','#ff3b1f','#111','#1a1a1a','#f3f1ee','#c81e14'];
+  function bang(){
+    if(reduce||!burst){ mv.classList.remove('pre'); return; }
+    mv.classList.add('pre'); mv.cameraOrbit='28deg 82deg auto'; mv.jumpCameraToGoal();
+    const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; cx.setTransform(d,0,0,d,0,0);
+    const W=r.width,H=r.height, ox=W/2, oy=H*0.48, ps=[];
+    for(let i=0;i<260;i++){ const a=Math.random()*Math.PI*2, v=2+Math.random()**1.6*16;
+      ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.85,r:1+Math.random()**3*9,c:cols[i%cols.length],l:1}); }
+    let t=0; const flash=performance.now();
+    (function step(){
+      cx.clearRect(0,0,W,H); t++;
+      const f=Math.max(0,1-(performance.now()-flash)/220); if(f>0){cx.fillStyle=`rgba(255,240,220,${f*.8})`;cx.beginPath();cx.arc(ox,oy,60+(1-f)*140,0,7);cx.fill();}
+      for(const p of ps){ p.x+=p.vx; p.y+=p.vy; p.vx*=.94; p.vy=p.vy*.94+.12; p.l-=.011;
+        if(p.l>0){ cx.globalAlpha=Math.min(1,p.l*1.6); cx.fillStyle=p.c; cx.beginPath(); cx.ellipse(p.x,p.y,p.r*(1+Math.hypot(p.vx,p.vy)*.12),p.r,Math.atan2(p.vy,p.vx),0,7); cx.fill(); } }
+      cx.globalAlpha=1;
+      if(t===14){ mv.classList.remove('pre'); }
+      if(t===40){ mv.cameraOrbit='-12deg 92deg auto'; }
+      if(t===120){ mv.cameraOrbit='0deg 90deg auto'; }
+      if(t<130) requestAnimationFrame(step); else cx.clearRect(0,0,W,H);
+    })();
+  }
+  mv.interpolationDecay=600;
+  mv.addEventListener('load',bang,{once:true});
+  const again=document.getElementById('replay'); if(again) again.addEventListener('click',bang);
+  // The video of the shot: when it ends or is closed, the paint bursts and the painting appears
+  const film=document.getElementById('film');
+  if(film){
+    const screen=document.getElementById('screen'), close=()=>{ if(film.hidden) return; film.hidden=true; screen.replaceChildren(); bang(); };
+    document.getElementById('watch').addEventListener('click',()=>{
+      const {kind,src}=film.dataset;
+      if(kind==='link'){ window.open(src,'_blank','noopener'); return; }
+      const el=document.createElement(kind==='file'?'video':'iframe'); el.src=src;
+      if(kind==='file'){ el.controls=true; el.playsInline=true; el.autoplay=true; el.addEventListener('ended',close); }
+      else { el.allow='autoplay; fullscreen; encrypted-media'; el.title='How it was made'; }
+      screen.replaceChildren(el); film.hidden=false; document.getElementById('close').focus();
+    });
+    document.getElementById('close').addEventListener('click',close);
+    addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  }
+}
+</script>
+</body>
+</html>
