@@ -13,3 +13,5 @@ video:
 description: Black and red burst around a slit and a bullet hole
 demo: yes
 paint_burst: yes
+# Where the shot hit the canvas: from the left and from the top, 0 to 1
+burst_center: 0.487 0.436

@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Private notes and local tools: never publish
+CLAUDE.local.md
+.venv/
+.python/
+
+# Photos for 3D models can show people and private rooms: they stay on this Mac
+scans/

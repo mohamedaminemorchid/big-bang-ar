@@ -1,0 +1,13 @@
+type: sculpture
+title: Untitled
+artist: Gabriele Maquignaz
+year:
+technique:
+series:
+# Estimated from the phone scan of 28 December 2026 (the shape comes from 12 photos, which cannot tell the size). Measure the real one, horns included, and correct it here
+height_cm: 20
+# Which side looks at the visitor first, in degrees
+turn: 275
+where:
+description: A leaping animal with long curved horns and an open mouth, in glossy orange
+demo: yes

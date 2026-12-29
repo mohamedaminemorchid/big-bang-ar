@@ -2,199 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{title}} – see it on your wall</title>
 <meta name="description" content="{{title}} by {{artist}}, {{size}}. See it on your own wall at its real size.">
+<meta name="theme-color" content="#1b1b1b">
 {{#demo}}<meta name="robots" content="noindex,nofollow">{{/demo}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171717;--ink:#f3f1ee;--mute:#b5b0a8;--red:#e3261c;--line:#2a2a2a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--ink)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+{{#burst}}<link rel="preload" as="image" href="poster.jpg"><link rel="preload" as="script" href="../../engine/paint-burst.js">{{/burst}}
+{{>look.html}}
 </head>
-<body>
-
-<style>
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-header img{height:38px;width:auto;display:block}
-.up{text-transform:uppercase}
-.demo{background:#3a2a08;color:#ffd98a;font-size:14px;text-align:center;padding:8px 18px}
-header span{color:var(--red);font-weight:600;font-size:13px;letter-spacing:.06em;white-space:nowrap}
-@media(max-width:420px){header img{height:30px}header span{font-size:11px}}
-</style>
-<header><div class="wrap"><img src="../../signature-light.png" alt="{{artist}}"><span class="up">{{gallery}}</span></div></header>
-{{#demo}}<div class="demo">Demo. Details are not confirmed by the artist.</div>{{/demo}}
-
-<style>
-.hero{position:relative;background:radial-gradient(circle at 50% 40%,#2a2826 0,#0d0d0d 70%)}
-model-viewer{width:100%;height:min(68vh,640px);min-height:380px;display:block;--poster-color:transparent;background:transparent}
-.arbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 22px;min-height:48px;font:600 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap}
-.arbtn small{font-weight:500;opacity:.85}
-.arbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.nofar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:var(--mute);padding:10px 16px;border-radius:12px;font-size:14px;text-align:center;width:min(92%,420px);display:none}
-#burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-model-viewer.pre{opacity:0;transform:scale(.82)}model-viewer{transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
-.tools{position:absolute;right:14px;top:14px;z-index:3;display:flex;gap:8px}
-.film{position:absolute;inset:0;z-index:5;background:#000;display:flex}.film[hidden]{display:none}
-#screen{flex:1;display:flex}#screen>*{width:100%;height:100%;border:0;object-fit:contain}.film .replay{position:absolute;right:14px;top:14px}
-.wait{position:absolute;inset:0;margin:auto;height:1.6em;text-align:center;color:var(--mute);z-index:1}
-.fallback{position:absolute;inset:0;margin:auto;max-width:80%;max-height:70%;z-index:1}
-.slot{border:1px dashed #555;border-radius:10px;padding:22px;color:var(--mute);text-align:center;margin-top:24px}
-.replay{background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #444;border-radius:999px;padding:8px 14px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:40px}
-.nofar{z-index:4;color:var(--ink);background:#141414;border:1px solid #333}.nofar a,.nofar button{color:#ffd98a;font:inherit;font-weight:600;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer}
-.camgo.camgo{display:block;width:100%;background:var(--red);color:#fff;border-radius:999px;padding:12px 18px;min-height:48px;font-size:16px;text-decoration:none;margin-bottom:8px}
-.cam{position:fixed;inset:0;z-index:50;background:#000;color:#fff}.cam[hidden],.cam [hidden]{display:none!important}
-.cam .stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
-.cam video,.cam .wallphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cam .art{position:absolute;left:50%;top:50%;will-change:transform}
-.cam .bar{position:absolute;left:0;right:0;display:flex;gap:8px;padding:12px;align-items:center;justify-content:space-between}
-.cam .top{top:0;padding-top:max(12px,env(safe-area-inset-top))}.cam .low{bottom:0;flex-wrap:wrap;justify-content:center;padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(0,0,0,.6)}
-.cam button{background:rgba(0,0,0,.65);color:#fff;border:1px solid #666;border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px Montserrat,sans-serif;cursor:pointer}
-.cam .snap{background:var(--red);border-color:var(--red)}.cam label{flex:1 0 100%;text-align:center;font-size:15px}.cam input[type=range]{width:100%;height:36px;accent-color:var(--red)}
-.cam .cmsg{position:absolute;left:18px;right:18px;top:22%;background:#141414;border:1px solid #444;border-radius:12px;padding:18px;text-align:center}
-.cam .cmsg input{margin-top:12px;max-width:100%}
-.hint{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 0}
-</style>
-<section class="hero">
-<canvas id="burst" aria-hidden="true"></canvas>
-<img class="fallback" id="fallback" src="poster.jpg" alt="" hidden>
-<p class="wait" id="wait" role="status">Loading the painting…</p>
-<div class="tools">{{#video_kind}}<button class="replay" id="watch" type="button">▶ Watch the shot</button>{{/video_kind}}{{#burst}}<button class="replay" id="replay" type="button">↻ Big Bang</button>{{/burst}}</div>
-{{#video_kind}}<div class="film" id="film" role="dialog" aria-label="How it was made" data-kind="{{video_kind}}" data-src="{{video_src}}" hidden><div id="screen"></div><button class="replay" id="close" type="button">See the painting</button></div>{{/video_kind}}
-<model-viewer id="mv" class="pre" src="model.glb" ios-src="model.usdz" alt="{{title}} by {{artist}}. {{description}}"
+<body style="--w:{{width_cm}};--h:{{height_cm}};--ow:{{outer_w}};--oh:{{outer_h}};--view:{{view_cm}}">
+<main>
+<section class="wall{{#round}} round{{/round}}" id="wall" data-src="model.glb">
+<header class="top"><img src="../../signature-light.png" alt="{{artist}}"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
+<div class="stage">
+<div class="box"{{#burst}} data-shot="poster.jpg" data-center="{{burst}}" data-frame="{{edge}}"{{/burst}}><div class="hung"></div><img class="still" src="poster.jpg" alt="{{title}}, {{artist}}. {{description}}">
+<model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="{{title}} by {{artist}}. {{description}}" loading="eager"
  ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
- camera-controls touch-action="pan-y" camera-orbit="0deg 90deg auto" min-camera-orbit="-60deg 40deg auto" max-camera-orbit="60deg 140deg auto"
- shadow-intensity="0.6" exposure="1.05" environment-image="neutral" interaction-prompt="none">
- <button slot="ar-button" class="arbtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M2 8V2h6M22 8V2h-6M2 16v6h6M22 16v6h-6"/></g></svg>See it on your wall <small>· Vedilo a casa tua</small></button>
-</model-viewer>
-<div class="nofar" id="nofar">Open this page on your phone to hang the painting on your wall.</div>
+ camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" field-of-view="20deg" min-field-of-view="10deg" camera-target="0m 0m {{mid_m}}m" camera-orbit="0deg 90deg {{radius_m}}m" min-camera-orbit="-60deg 50deg 0.05m" max-camera-orbit="60deg 130deg 99m"
+ shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none" interpolation-decay="120"><button slot="ar-button" hidden></button></model-viewer>
+<canvas class="art" aria-hidden="true"></canvas>
+<div class="size wide" aria-hidden="true"><i></i><i></i><span>{{wide}} cm</span><i></i><i></i></div>
+<div class="size tall" aria-hidden="true"><i></i><i></i><span>{{tall}} cm</span><i></i><i></i></div>
+</div>
+{{#burst}}{{>shot.html}}{{/burst}}<div class="lampdot" aria-hidden="true"></div>
+<p class="wait" id="wait" role="status" data-it="Carico il quadro…">Loading the painting…</p>
+</div>
+<div class="col name"><h1 data-it="{{title_it}}">{{title}}</h1><p class="by">{{byline}}</p>
+<div class="acts">
+<button type="button" class="big" id="wallgo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="7.5" width="8" height="9"/></svg><span data-it="Vedilo sulla tua parete">See it on your wall</span></button>
+{{#touch_light}}<button type="button" class="line" id="lightgo" aria-pressed="false" data-it="Tocca la luce" hidden>Touch the light</button>
+<label class="turn" hidden><span data-it="Trascina la lampada sul quadro, o girala qui">Drag the lamp over the painting, or turn it here</span><input type="range" min="0" max="360" value="233">{{#light_note}}<small data-it="{{light_note_it}}">{{light_note}}</small>{{/light_note}}</label>{{/touch_light}}
+{{#video_kind}}<button class="line" id="watch" type="button" data-it="Guarda lo sparo">Watch the shot</button>{{/video_kind}}{{#burst}}<button class="line" id="replay" type="button" data-it="Rivedi lo sparo">Replay the shot</button>{{/burst}}
+<div class="nofar" id="nofar" data-it="Apri questa pagina sul telefono per appendere il quadro alla tua parete.">Open this page on your phone to hang the painting on your wall.</div>
+</div>
+{{#demo}}<p class="demo" data-it="Demo. Dettagli non ancora confermati dall'artista">Demo. Details are not confirmed by the artist yet</p>{{/demo}}</div>
+{{#video_kind}}<div class="film" id="film" role="dialog" aria-label="How it was made" data-kind="{{video_kind}}" data-src="{{video_src}}" hidden><div id="screen"></div><button class="line" id="close" type="button" data-it="Guarda il quadro">See the painting</button></div>{{/video_kind}}
 </section>
+
+<section class="col sofa">
+<h2 data-it="Sopra un divano di due metri">Above a two-metre sofa</h2>
+<div class="true"><div><div class="box"><div class="hung"></div><img class="still" src="poster.jpg" alt="The painting above a sofa, drawn to scale" data-it-alt="Il quadro sopra un divano, in scala">
+<model-viewer class="small" src="model.glb" alt="" aria-hidden="true" loading="lazy" field-of-view="20deg" min-field-of-view="10deg" camera-target="0m 0m {{mid_m}}m" camera-orbit="0deg 90deg {{radius_m}}m" min-camera-orbit="auto auto 0.05m" max-camera-orbit="auto auto 99m" shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none"></model-viewer></div>
+<svg aria-hidden="true" viewBox="0 0 200 85" fill="#35312e" stroke="#a79d93"><path d="M18 40V13q0-7 7-7h150q7 0 7 7v27z"/><path d="M100 6v34" fill="none"/><path d="M17 40h166v25H17z"/><path d="M100 40v25" fill="none"/><path d="M2 78V37q0-9 8-9t8 9v41zM182 78V37q0-9 8-9t8 9v41z"/><path d="M18 65h164v13H18z"/><path d="M9 78v6M191 78v6" fill="none" stroke-width="3"/></svg></div></div>
+<p>{{size}}{{#framed}}<span data-it=", in cornice a cassetta {{frame_it}}">, in a {{frame}} floating frame</span>{{/framed}}{{#own_frame}}<span data-it=" con la sua cornice"> with its frame</span>{{/own_frame}}. <span data-it="Sul telefono appare in questa misura reale.">On your phone it appears at this real size.</span></p>
+{{#technique}}<p>{{technique}}</p>{{/technique}}{{#series}}<p>{{series}}</p>{{/series}}{{#where}}<p>{{where}}</p>{{/where}}
+</section>
+
+{{#looks}}<section class="col closer" id="closer">
+<h2 data-it="Più da vicino">Come closer</h2>
+<div class="near" style="background-image:url(poster.jpg)"><model-viewer id="near" src="model.glb" alt="{{title}}" loading="lazy" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" field-of-view="20deg" min-field-of-view="10deg" min-camera-orbit="-45deg 60deg 0.02m" max-camera-orbit="45deg 120deg 99m" data-wide="{{near_m}}" data-front="{{front_m}}" shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none" interpolation-decay="160"></model-viewer></div>
+<div class="tabs"><!--LOOKS--></div>
+<p class="tell" aria-live="polite"></p>
+</section>{{/looks}}
+
+{{>yours.html}}
+</main>
+
 <div class="cam" id="camera" role="dialog" aria-label="See it with your camera" data-src="poster.jpg" data-width="{{width_cm}}" data-height="{{height_cm}}" data-shape="{{shape}}" data-frame="{{frame}}" hidden>
 <div class="stage"><video muted playsinline></video><img class="wallphoto" alt="" hidden><canvas class="art"></canvas></div>
-<div class="bar top"><button type="button" class="close">✕ Close</button><button type="button" class="level">Centre</button></div>
-<div class="cmsg" hidden>The camera did not open. Allow the camera for this site, or choose a photo of your wall.<br><input class="pick" type="file" accept="image/*" aria-label="Photo of your wall"></div>
-<div class="bar low"><label><span class="dlabel"></span><input class="dist" type="range" min="0.6" max="6" step="0.1" value="2"></label><button type="button" class="snap">Take a photo</button></div>
+<div class="bar"><button type="button" class="close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l12 12M16 4L4 16"/></svg><span data-it="Chiudi">Close</span></button><button type="button" class="level" data-it="Centra">Centre</button></div>
+<div class="cmsg" hidden><span data-it="La fotocamera non si è aperta. Permetti la fotocamera per questo sito, o scegli una foto della tua parete.">The camera did not open. Allow the camera for this site, or choose a photo of your wall.</span><br><input class="pick" type="file" accept="image/*" aria-label="Photo of your wall"></div>
+<div class="low"><h2>{{size}}</h2><label><span class="dlabel"></span><input class="dist" type="range" min="0.6" max="6" step="0.1" value="2"></label><div class="two"><button type="button" class="line fill snap" data-it="Fai una foto">Take a photo</button><a class="line" href="#yours" id="camyours" data-it="Fallo tuo">Make it yours</a></div></div>
 </div>
-<p class="hint">Drag to turn the painting. On a phone, tap the red button and point the camera at a wall.</p>
 
-{{#video_slot}}<div class="wrap"><div class="slot">Space for the video of the shot that made this painting</div></div>{{/video_slot}}
-
-<style>
-.info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;padding-block:36px}
-@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr);gap:24px}}
-h1{margin:0 0 6px;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600}
-.by{color:var(--mute);margin:0 0 20px}
-dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0;border-top:1px solid var(--line);padding-top:16px}
-dt{color:var(--mute)}dd{margin:0}
-.sample{margin:14px 0 0;color:var(--mute);font-size:13px}
-.ask{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;align-self:start}
-.ask h2{margin:0;font-size:20px;font-weight:600}
-.ask p{margin:0;color:var(--mute);font-size:15px}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;gap:10px;min-height:48px;border-radius:8px;text-decoration:none;font-weight:600}
-.wa{background:var(--red);color:#fff}
-.ghost{border:1px solid #4a4a4a}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-</style>
-<section class="wrap info">
-<div>
-<h1>{{title}}</h1>
-<p class="by">{{byline}}</p>
-<dl>
-<dt>Size</dt><dd>{{size}}{{#framed}}, in a {{frame}} floating frame{{/framed}}{{#own_frame}}, with its own frame{{/own_frame}}</dd>
-{{#technique}}<dt>Technique</dt><dd>{{technique}}</dd>{{/technique}}
-{{#series}}<dt>Series</dt><dd>{{series}}</dd>{{/series}}
-{{#where}}<dt>Where to see it</dt><dd>{{where}}</dd>{{/where}}
-</dl>
-{{#demo}}<p class="sample">Title, size and technique are sample details, to be confirmed with the artist.</p>{{/demo}}
-</div>
-<div class="ask">
-<h2>Ask about this work</h2>
-<p>Price, availability and worldwide shipping, answered by the gallery.</p>
-<a class="btn wa" href="https://wa.me/{{whatsapp}}?text={{whatsapp_text}}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>Message on WhatsApp</a>
-<a class="btn ghost" href="tel:{{phone_link}}">Call {{phone}}</a>
-<a class="btn ghost" href="{{website}}" target="_blank" rel="noopener">More works by {{artist}}</a>
-</div>
-</section>
-
-<style>
-.steps{border-top:1px solid var(--line);padding-block:30px}
-.steps h2{margin:0 0 16px;font-size:20px;font-weight:600}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:640px){.steps ol{grid-template-columns:minmax(0,1fr)}}
-.steps li{background:var(--panel);border-radius:10px;padding:16px;color:var(--mute);font-size:15px}
-.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
-</style>
-<section class="wrap steps">
-<h2>How it works</h2>
-<ol>
-<li><b>Tap the red button</b>Your phone asks to use the camera. Nothing to download.</li>
-<li><b>Point at a wall</b>Move the phone slowly until the painting appears at its real size.</li>
-<li><b>Walk around it</b>Step back, take a photo, then ask the gallery about it.</li>
-</ol>
-</section>
-<footer><div class="wrap"><span>{{gallery}} · {{address}}</span><span>Atelier · {{atelier}}</span></div></footer>
-
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+{{>language.html}}
+{{#touch_light}}<script type="module">
+import {light} from '../../engine/light.js';
+light(document.getElementById('wall'));
+</script>
+{{/touch_light}}<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <script>
 {
   const mv=document.getElementById('mv'), note=document.getElementById('nofar');
-  const wait=document.getElementById('wait'), burst='{{burst}}'==='yes';
-  const ua=navigator.userAgent, android=/Android/i.test(ua), phone=android||/iPhone|iPad/i.test(ua), arBtn=document.querySelector('.arbtn');
+  const wait=document.getElementById('wait');
+  const ua=navigator.userAgent, android=/Android/i.test(ua), phone=android||/iPhone|iPad/i.test(ua), go=document.getElementById('wallgo'), wall=document.getElementById('wall'), front=mv.getAttribute('camera-orbit'), far=front.split(' ')[2];
   const memo={get:()=>{try{return sessionStorage.getItem('no-ar')}catch{return null}},set:v=>{try{v?sessionStorage.setItem('no-ar',v):sessionStorage.removeItem('no-ar')}catch{}}};
-  if(phone) note.innerHTML='<button type="button" class="camgo" id="camgo">See it with your camera</button>This phone has no full AR, so the size is approximate.'
-    +(android?'<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Install or update Google Play Services for AR</a> or <button type="button" id="retry">try AR again</button>':'<br>For full AR, open this page in Safari.');
-  const noAR=()=>{ note.style.display='block'; if(phone){ arBtn.style.display='none'; memo.set('1'); } };
+  if(phone) note.innerHTML=T('This phone has no full AR, so the size is approximate.','Questo telefono non ha la realtà aumentata completa: la misura è approssimativa.')
+    +(android?'<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">'+T('Install or update Google Play Services for AR','Installa o aggiorna Google Play Services per AR')+'</a> '+T('or','oppure')+' <button type="button" id="retry">'+T('try AR again','riprova')+'</button>':'<br>'+T('For full AR, open this page in Safari.','Per la realtà aumentata completa, apri questa pagina in Safari.'));
+  const noAR=()=>{ note.style.display='block'; if(phone){ memo.set('1'); go.querySelector('span').textContent=T('See it with your camera','Guardalo con la fotocamera'); } };
   const checkAR=n=>{ if(memo.get()) noAR(); else if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
   document.getElementById('retry')?.addEventListener('click',()=>{ memo.set(''); location.reload(); });
-  let view; document.getElementById('camgo')?.addEventListener('click',async()=>{ view??=(await import('../../engine/camera.js')).cameraView(document.getElementById('camera')); view.open(); });
+  let view; const camera=async()=>{ view??=(await import('../../engine/camera.js')).cameraView(document.getElementById('camera')); view.open(); };
+  document.getElementById('camyours').addEventListener('click',()=>document.querySelector('#camera .close').click());
   mv.addEventListener('load',()=>{ wait.hidden=true; checkAR(8); });
   // No 3D here, a failed download or no progress for 20 seconds: show the photo instead
-  const photo=()=>{ if(mv.loaded) return; wait.hidden=true; document.getElementById('fallback').hidden=false; };
+  const photo=()=>{ if(mv.loaded) return; wait.hidden=true; };
   let stuck=setTimeout(photo,20000);
   if(!document.createElement('canvas').getContext('webgl2')) photo();
   mv.addEventListener('error',photo);
   mv.addEventListener('progress',()=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); });
-  mv.addEventListener('load',()=>{ clearTimeout(stuck); document.getElementById('fallback').hidden=true; });
-  mv.addEventListener('progress',e=>{ wait.textContent='Loading the painting… '+Math.round(e.detail.totalProgress*100)+'%'; });
+  mv.addEventListener('load',()=>{ clearTimeout(stuck); wall.classList.add('solid'); });
+  mv.addEventListener('progress',e=>{ wait.textContent=T('Loading the painting… ','Carico il quadro… ')+Math.round(e.detail.totalProgress*100)+'%'; });
   mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') noAR(); });
-  // Big Bang entrance: a burst of paint, then the painting appears and turns to show its relief
-  const cv=document.getElementById('burst'), cx=cv.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const cols=['#e3261c','#ff3b1f','#111','#1a1a1a','#f3f1ee','#c81e14'];
-  function bang(){
-    if(reduce||!burst){ mv.classList.remove('pre'); return; }
-    mv.classList.add('pre'); mv.cameraOrbit='28deg 82deg auto'; mv.jumpCameraToGoal();
-    const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; cx.setTransform(d,0,0,d,0,0);
-    const W=r.width,H=r.height, ox=W/2, oy=H*0.48, ps=[];
-    for(let i=0;i<260;i++){ const a=Math.random()*Math.PI*2, v=2+Math.random()**1.6*16;
-      ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.85,r:1+Math.random()**3*9,c:cols[i%cols.length],l:1}); }
-    let t=0; const flash=performance.now();
-    (function step(){
-      cx.clearRect(0,0,W,H); t++;
-      const f=Math.max(0,1-(performance.now()-flash)/220); if(f>0){cx.fillStyle=`rgba(255,240,220,${f*.8})`;cx.beginPath();cx.arc(ox,oy,60+(1-f)*140,0,7);cx.fill();}
-      for(const p of ps){ p.x+=p.vx; p.y+=p.vy; p.vx*=.94; p.vy=p.vy*.94+.12; p.l-=.011;
-        if(p.l>0){ cx.globalAlpha=Math.min(1,p.l*1.6); cx.fillStyle=p.c; cx.beginPath(); cx.ellipse(p.x,p.y,p.r*(1+Math.hypot(p.vx,p.vy)*.12),p.r,Math.atan2(p.vy,p.vx),0,7); cx.fill(); } }
-      cx.globalAlpha=1;
-      if(t===14){ mv.classList.remove('pre'); }
-      if(t===40){ mv.cameraOrbit='-12deg 92deg auto'; }
-      if(t===120){ mv.cameraOrbit='0deg 90deg auto'; }
-      if(t<130) requestAnimationFrame(step); else cx.clearRect(0,0,W,H);
-    })();
-  }
-  mv.interpolationDecay=600;
-  mv.addEventListener('load',bang,{once:true});
-  const again=document.getElementById('replay'); if(again) again.addEventListener('click',bang);
-  // The video of the shot: when it ends or is closed, the paint bursts and the painting appears
+  // The video of the shot: when it ends or is closed, the shot plays again on the page
   const film=document.getElementById('film');
   if(film){
-    const screen=document.getElementById('screen'), close=()=>{ if(film.hidden) return; film.hidden=true; screen.replaceChildren(); bang(); };
+    const screen=document.getElementById('screen'), close=()=>{ if(film.hidden) return; film.hidden=true; screen.replaceChildren(); self.shot?.(); };
     document.getElementById('watch').addEventListener('click',()=>{
       const {kind,src}=film.dataset;
       if(kind==='link'){ window.open(src,'_blank','noopener'); return; }
@@ -205,6 +108,35 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 24px}
     });
     document.getElementById('close').addEventListener('click',close);
     addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  }
+  // The main button. With AR: the painting on the wall. A phone without AR: the camera view. A computer: the note
+  go.addEventListener('click',()=>{ if(mv.canActivateAR&&!memo.get()){ if(android) mv.shadowIntensity=.6; mv.activateAR(); } else if(phone) camera(); else note.style.display='block'; });
+  mv.addEventListener('ar-status',e=>{ if(['not-presenting','failed'].includes(e.detail.status)) mv.shadowIntensity=0; });
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) mv.shadowIntensity=0; });
+  // Drag to turn the painting. Its shadow turns with it. Let go, and it hangs straight again
+  const hung=wall.querySelector('.hung'), stage=wall.querySelector('.stage'), deg=180/Math.PI; let timer, touching=false, flip=false;
+  function home(){ flip=!flip; mv.cameraOrbit=(flip?'0.001deg':'0deg')+' 90deg '+far; }
+  const later=()=>{ clearTimeout(timer); timer=setTimeout(()=>touching?later():home(),1800); };
+  stage.addEventListener('pointerdown',()=>{ touching=true; }); for(const t of ['pointerup','pointercancel']) addEventListener(t,()=>{ touching=false; });
+  mv.addEventListener('camera-change',e=>{
+    const o=mv.getCameraOrbit(), a=o.theta*deg, b=90-o.phi*deg, straight=Math.abs(a)<.4&&Math.abs(b)<.4;
+    wall.classList.toggle('turned',!straight); wall.classList.toggle('shown',straight&&!!wall.dataset.lamp);
+    hung.style.transform=straight?'':`perspective(${mv.clientHeight*2.84}px) rotateX(${-b}deg) rotateY(${-a}deg)`;
+    if(e.detail.source==='user-interaction') later();
+  });
+  wall.addEventListener('light',()=>{ clearTimeout(timer); home(); });
+  for(const v of document.querySelectorAll('.small,#near')) v.addEventListener('load',()=>v.parentElement.classList.add('solid'));
+  // Come closer: the camera goes to a place on the same 3D painting
+  const near=document.getElementById('near');
+  if(near){
+    const tabs=[...document.querySelectorAll('.tabs button')], tell=document.querySelector('.tell'), box=near.parentElement, W=+document.body.style.getPropertyValue('--w')/100, H=+document.body.style.getPropertyValue('--h')/100;
+    const look=t=>{
+      const x=t.dataset.x/100, y=t.dataset.y/100; for(const o of tabs) o.setAttribute('aria-pressed',o===t);
+      tell.textContent=document.documentElement.lang==='it'&&t.dataset.tellIt||t.dataset.tell; near.setAttribute('alt',tell.textContent);
+      near.cameraTarget=`${(x-.5)*W}m ${(.5-y)*H}m ${near.dataset.front}m`; near.cameraOrbit=`${x>.35?-9:9}deg ${y>.6?84:94}deg ${near.dataset.wide/t.dataset.zoom}m`; box.style.backgroundSize=t.dataset.zoom*100+'%';
+      const part=1/t.dataset.zoom, tall=part*W/H, at=(c,p)=>Math.min(100,Math.max(0,(c-p/2)/(1-p)*100)); box.style.backgroundPosition=`${at(x,part)}% ${at(y,tall)}%`;    // the photo, until the 3D is there
+    };
+    for(const t of tabs) t.addEventListener('click',()=>look(t)); look(tabs[0]);
   }
 }
 </script>

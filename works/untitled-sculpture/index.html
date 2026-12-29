@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untitled – see it on your table</title>
+<meta name="description" content="Untitled, a sculpture by Gabriele Maquignaz, 28 × 15 × 20 cm. See it on your own table at its real size.">
+<meta name="theme-color" content="#1b1b1b">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="../../engine/font/playfair-display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../engine/font/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Playfair Display";font-weight:400 500;font-display:swap;src:url(../../engine/font/playfair-display.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(../../engine/font/poppins-300.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../../engine/font/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../../engine/font/poppins-500.woff2) format("woff2")}
+:root{color-scheme:dark;--room:#1b1b1b;--deep:#101010;--text:#f4f0ea;--soft:#dcd5cd;--quiet:#c9c1b8;--rule:#8f8780;--line:#4c4742;--copper:#86654a;--arrow:#c69a72;--lamp:#ffe9c9;--font:Poppins,system-ui,sans-serif;--title:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--room);color:var(--text);font:16px/1.5 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}h1,h2{font-family:var(--title);font-weight:400;line-height:1.12;color:#fff}
+/* The title line: a thin cross beside every title */
+h1,.col>h2,.cross{display:flex;align-items:center}h1::after,.col>h2::after,.cross::after{content:"";flex:1;min-width:50px;max-width:160px;height:1.44em;background:linear-gradient(var(--rule),var(--rule)) 10px 0/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 0 54%/100% 1px no-repeat}
+a{color:inherit}button,input{font:inherit;color:inherit}img,svg,canvas{display:block}
+button,a,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.col{max-width:520px;margin:0 auto;padding-inline:20px}
+h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:8px 16px;border:0;background:var(--copper);color:#fff;font-size:18px;font-weight:500;text-decoration:none;cursor:pointer}.big svg{flex:none}
+.line{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:6px 14px;border:1px solid var(--text);background:transparent;color:#fff;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer}.line[aria-pressed=true]{background:var(--lamp);color:var(--room)}.fill{background:var(--copper)}
+.big:active,.line:active{transform:scale(.985)}
+
+/* The wall. --u and --v say where the lamp is, from -1 to 1. The shadow falls on the other side */
+.wall{--u:-.45;--v:-.6;--dim:0;position:relative;overflow:hidden;padding-bottom:28px;background:radial-gradient(circle at calc(50% + var(--u)*min(46vw,240px)) calc(34% + var(--v)*28%),#716a63 0,#45413d 220px,var(--room) calc(600px - var(--dim)*80px))}
+.wall::after{content:"";position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(transparent,var(--room));pointer-events:none}.wall>*{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 0}.wall>.top{z-index:3}
+.top img{height:27px;width:auto}.top a{font-size:16px;padding:11px 0;text-underline-offset:4px}
+/* --s is how many px one real cm takes: the painting fits in 268 x 332 px, and a little less on short phones */
+.stage{--s:min(268px/var(--ow),max(200px,min(332px,100svh - 345px))/var(--oh));height:calc(58px + var(--oh)*var(--s) + clamp(36px,100svh - 650px,72px));max-width:520px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.box{position:absolute;left:calc(50% - 12px);top:58px;width:calc(var(--ow)*var(--s));height:calc(var(--oh)*var(--s));translate:-50% 0}
+.hung{position:absolute;inset:0;box-shadow:calc(var(--u)*-30px) calc(var(--v)*-30px + 4px) 30px rgba(0,0,0,.72),calc(var(--u)*-9px) calc(var(--v)*-9px + 2px) 9px rgba(0,0,0,.6)}
+.box{--edge:calc((var(--ow) - var(--w))/2*var(--s))}
+.round .hung,.round .art,.round .still{border-radius:50%}
+.still,.art{position:absolute;inset:calc((var(--oh) - var(--h))/2*var(--s)) calc((var(--ow) - var(--w))/2*var(--s));width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));pointer-events:none}
+.art{opacity:0;transition:opacity .35s}.shown .art{opacity:1}.solid .still{opacity:0}
+#mv{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;opacity:0;transition:opacity .35s}.solid #mv{opacity:1}
+.size{position:absolute;display:flex;align-items:center;font-size:15px;line-height:1.5;white-space:nowrap;pointer-events:none;transition:opacity .25s}.size i{background:currentColor;flex:none}.size i:nth-child(even){flex:1}
+.wide{left:calc((var(--ow) - var(--w))/2*var(--s));right:calc((var(--ow) - var(--w))/2*var(--s));top:-26px;height:13px}.wide i{width:1px;height:13px}.wide i:nth-child(even){height:1px}.wide span{padding:0 9px}
+.tall{top:calc((var(--oh) - var(--h))/2*var(--s));bottom:calc((var(--oh) - var(--h))/2*var(--s));right:-49px;width:44px;flex-direction:column}.tall i{height:1px;width:13px}.tall i:nth-child(even){width:1px}.tall span{padding:5px 0}
+.lit .size,.turned .size{opacity:0}.lit .stage{touch-action:none;cursor:grab}.lit #mv{pointer-events:none}model-viewer{--poster-color:transparent;--progress-bar-height:0px;background:transparent}
+.lampdot{position:absolute;left:calc(50% + var(--u)*50%);top:calc(50% + var(--v)*50%);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--lamp);border:3px solid var(--copper);pointer-events:none;opacity:0;scale:.5;transition:opacity .2s,scale .2s}.lit .lampdot{opacity:1;scale:1}
+.wait{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:15px}
+.name h1{font-size:52px}@media(max-width:340px){.name h1{font-size:40px}}.name .by{margin-top:6px;font-size:17px;font-weight:300;color:var(--soft)}.acts{display:grid;gap:10px;margin-top:22px}
+.turn{display:block;padding-top:4px}.turn input{display:block;width:100%;height:44px;margin:0;accent-color:var(--arrow)}.turn small{display:block;font-size:15px;color:var(--soft)}
+.nofar{display:none;font-size:16px}.nofar a,.nofar button{font-weight:500;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.demo{font-size:14px;text-wrap:pretty;font-weight:300;color:var(--soft);margin-top:14px}
+
+.sofa{padding-top:56px}.true{container-type:inline-size;margin-top:22px;border-bottom:1px solid var(--rule)}
+/* 1 cm is .46% of the width: the sofa is 200 cm wide in the drawing */
+.true>div{--s:.46cqw;position:relative;height:calc(39.1cqw + 25px + max(106px,var(--oh)*var(--s) + 22px))}
+.true svg{position:absolute;left:4%;bottom:0;width:92%;height:auto}.true .box{left:50%;top:auto;bottom:calc(39.1cqw + 25px)}.true .hung{box-shadow:0 6px 12px rgba(0,0,0,.7)}
+.true model-viewer{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;pointer-events:none}
+.sofa p{margin-top:14px;font-size:17px;max-width:32em}.sofa p+p{margin-top:6px}
+.closer{padding-top:60px}.near{position:relative;margin-top:20px;aspect-ratio:1;overflow:hidden;background:var(--deep) no-repeat;background-size:330%}.near model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.near.solid model-viewer{opacity:1}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}.tabs button{min-height:52px;border:0;padding:4px;background:transparent;color:#fff;font-size:16px;font-weight:500;cursor:pointer}.tabs [aria-pressed=true]{background:var(--copper)}
+.closer .tell{margin-top:14px;font-size:16px;font-weight:300;min-height:52px;max-width:30em}
+
+.yours{margin-top:60px;background:var(--deep);color:#fff}.yours .col{padding-block:52px max(44px,env(safe-area-inset-bottom))}.yours h2{font-size:40px}.yours h2+p{margin-top:12px;font-size:18px;max-width:28em}
+.asks{margin-top:26px;border-top:1px solid var(--line)}.asks a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;border-bottom:1px solid var(--line);font-size:19px;line-height:1.25;text-decoration:none}.asks svg{flex:none;color:var(--arrow)}
+.foot{margin-top:24px;font-size:16px;color:var(--quiet)}.foot a,.foot button{display:inline-flex;align-items:center;min-height:44px;margin-right:20px;padding:0;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.foot p+p{margin-top:4px}
+@media(hover:hover){.asks a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.big:hover,.fill:hover{background:#775840}}
+
+.film{position:absolute;inset:0;z-index:5!important;background:#000;display:flex}#screen{flex:1;display:flex}#screen>*{width:100%;height:100%;border:0;object-fit:contain}.film .line{position:absolute;right:16px;top:16px;width:auto;background:var(--room)}
+/* The camera view */
+.cam{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#000}
+.cam .stage{flex:1;position:relative;width:100%;height:auto;max-width:none;overflow:hidden;touch-action:none;cursor:grab}
+.cam video,.cam .wallphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .art{position:absolute;inset:auto;left:50%;top:50%;height:auto;opacity:1;transition:none;pointer-events:none;will-change:transform}
+.cam .bar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 16px 0}.cam .bar button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 12px;border:0;background:var(--room);color:#fff;font-size:16px;font-weight:500;cursor:pointer}.cam .bar .level{padding-inline:16px}
+.cam .low{background:var(--room);padding:20px 20px max(24px,env(safe-area-inset-bottom))}.cam h2{font-size:25px;font-variant-numeric:lining-nums}.cam label{display:block;margin-top:6px;font-size:17px}.cam .dist{display:block;width:100%;height:44px;margin:0;accent-color:var(--arrow)}
+.cam .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.cam .two>*{min-height:56px}.cam .snap{border-color:transparent}
+.cam .cmsg{position:absolute;left:20px;right:20px;top:22%;background:var(--room);padding:20px;font-size:17px}.cam .cmsg input{margin-top:12px;max-width:100%}
+@media(max-height:499px) and (orientation:landscape){.cam{flex-direction:row}.cam .low{width:320px;overflow:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Only what a sculpture needs. Everything else is in parts/look.html, the same as the painting page */
+body{--room-h:clamp(240px,100svh - 372px,470px);--first:min(268px/var(--ow),(var(--room-h) - 110px)/var(--oh))}
+.stands .stage{--s:var(--first);height:var(--room-h);touch-action:pan-y;cursor:grab}.stands .stage:active{cursor:grabbing}.stands.lit .stage{touch-action:none}
+.stands .box{top:auto;bottom:70px}.stands>.stage>.art{inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.tabletop{position:absolute;left:50%;width:100vw;translate:-50% 0;top:calc(100% - 122px);height:1600px;pointer-events:none;border-top:1px solid #6d655d;background:radial-gradient(ellipse 340px 190px at calc(50% + var(--u)*140px) 40px,#5f5751,transparent),linear-gradient(#48413c,var(--room) 330px)}
+.standing{position:absolute;left:calc(var(--left)*var(--s));bottom:calc(var(--under)*-1*var(--s));width:calc(var(--pw)*var(--s));height:calc(var(--ph)*var(--s));translate:-50% 0;background:url(walk.webp) 0 66.667%/600% 400%;pointer-events:none}
+.stands.shown .standing,.solid>.standing{opacity:0;transition:opacity 0s .4s}.stands .tall{top:0;bottom:0}
+.scale>div{--s:min(var(--first),226px/max(var(--oh),var(--th)),92cqw/(var(--ow) + var(--tw) + 5));height:calc(max(var(--oh),var(--th))*var(--s) + 12px)}
+.scale .box{left:calc(50% - (var(--tw) + 5)/2*var(--s));bottom:0}.scale svg{left:calc(50% + (var(--ow) + 5)/2*var(--s));width:calc(var(--tw)*var(--s));height:calc(var(--th)*var(--s));translate:-50% 0;overflow:visible}.scale svg path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+.scale model-viewer{opacity:0;transition:opacity .35s}.scale .solid model-viewer{opacity:1}
+.around .near{background:radial-gradient(circle at 34% 24%,#716a63 0,#45413d 45%,#26231f 100%)}.around #mv{inset:0;width:100%;height:100%;translate:none;cursor:grab}
+.around .near .standing{--s:calc(min(100vw - 40px,480px)*.72/var(--ow));left:50%;bottom:24%}.around .tell{min-height:0}
+</style>
+</head>
+<body style="--ow:27.35;--oh:20;--view:39.66;--pw:30.46;--ph:21.66;--left:13.58;--under:0.99">
+<main>
+<section class="wall stands" id="wall" data-src="model.glb" data-axis="0.4964">
+<header class="top"><img src="../../signature-light.png" alt="Gabriele Maquignaz"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
+<div class="stage">
+<div class="tabletop"></div>
+<canvas class="art" aria-hidden="true"></canvas>
+<div class="box"><div class="standing" role="img" aria-label="Untitled, Gabriele Maquignaz. A leaping animal with long curved horns and an open mouth, in glossy orange"></div>
+<div class="size tall" aria-hidden="true"><i></i><i></i><span>20 cm</span><i></i><i></i></div>
+</div>
+<div class="lampdot" aria-hidden="true"></div>
+</div>
+<div class="col name"><h1 data-it="Senza titolo">Untitled</h1><p class="by">Gabriele Maquignaz, <span data-it="scultura">sculpture</span></p>
+<div class="acts">
+<button type="button" class="big" id="wallgo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v9L12 20l-8-4.500v-9zM4 6.500l8 4.500 8-4.500M12 11v9"/></svg><span data-it="Vedila sul tuo tavolo">See it on your table</span></button>
+<button type="button" class="line" id="lightgo" aria-pressed="false" data-it="Tocca la luce" hidden>Touch the light</button>
+<label class="turn" hidden><span data-it="Trascina la lampada sulla scultura, o girala qui">Drag the lamp over the sculpture, or turn it here</span><input type="range" min="0" max="360" value="233"></label>
+<div class="nofar" id="nofar" data-it="Apri questa pagina sul telefono per mettere la scultura sul tuo tavolo.">Open this page on your phone to stand the sculpture on your table.</div>
+</div>
+<p class="demo" data-it="Demo. Dettagli non ancora confermati dall'artista">Demo. Details are not confirmed by the artist yet</p></div>
+</section>
+
+<section class="col sofa">
+<h2 data-it="Accanto a una bottiglia">Beside a wine bottle</h2>
+<div class="true scale" style="--tw:7.5;--th:30"><div><div class="box"><div class="standing" role="img" aria-label="The sculpture and a thing everybody knows, drawn to scale" data-it-label="La scultura e un oggetto comune, in scala"></div>
+<model-viewer class="small" src="model.glb" alt="" aria-hidden="true" loading="lazy" field-of-view="20deg" min-field-of-view="10deg" camera-target="0.0010m 0.1000m 0m" camera-orbit="0deg 88deg 1.1246m" min-camera-orbit="auto auto 0.05m" max-camera-orbit="auto auto 99m" shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none"></model-viewer></div>
+<svg aria-hidden="true" viewBox="0 0 75 300" fill="#35312e" stroke="#a79d93" stroke-linejoin="round"><path d="M25 1h25v13h-2v64c0 27 26 32 26 62v149c0 7-3 10-10 10H11c-7 0-10-3-10-10V140c0-30 26-35 26-62V14h-2zM27 14h21M27 58h21"/></svg>
+</div></div>
+<p>28 × 15 × 20 cm. <span data-it="La bottiglia è alta circa 30 cm.">The bottle is about 30 cm high.</span> <span data-it="Sul telefono appare in questa misura reale.">On your phone it appears at this real size.</span></p>
+<p data-it="Misura da confermare.">Size to be confirmed.</p>
+
+</section>
+
+<section class="col closer around" id="around">
+<h2 data-it="Giraci intorno">Walk around it</h2>
+<div class="near"><div class="standing"></div><p class="wait" id="wait" role="status" data-it="Carico la scultura…">Loading the sculpture…</p>
+<model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="Untitled, a sculpture by Gabriele Maquignaz. A leaping animal with long curved horns and an open mouth, in glossy orange" loading="eager"
+ ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+ camera-controls disable-zoom disable-pan touch-action="pan-y" camera-orbit="0deg 78deg 102%" min-camera-orbit="auto 20deg 60%" max-camera-orbit="auto 92deg 110%"
+ shadow-intensity="1" shadow-softness="0.7" exposure="1" environment-image="neutral" interaction-prompt="none" interpolation-decay="160"><button slot="ar-button" hidden></button></model-viewer></div>
+<div class="tabs"><button type="button" aria-pressed="true" data-it="Fronte">Front</button><button type="button" aria-pressed="false" data-it="Lato">Side</button><button type="button" aria-pressed="false" data-it="Retro">Back</button><button type="button" aria-pressed="false" data-it="Altro lato">Other side</button></div>
+<p class="tell" data-it="Girala con il dito, o scegli un lato.">Turn it with your finger, or choose a side.</p>
+</section>
+
+<section class="yours" id="yours"><div class="col">
+<h2 data-it="Fallo tuo">Make it yours</h2>
+<p data-it="La galleria ti risponde di persona su WhatsApp.">The gallery answers you personally on WhatsApp.</p>
+<nav class="asks" aria-label="WhatsApp">
+<a href="https://wa.me/393391371001?text=Hello%2C%20what%20is%20the%20price%20of%20%22Untitled%22%20by%20Gabriele%20Maquignaz%3F" data-it-href="https://wa.me/393391371001?text=Buongiorno%2C%20qual%20%C3%A8%20il%20prezzo%20di%20%22Senza%20titolo%22%20di%20Gabriele%20Maquignaz%3F" target="_blank" rel="noopener"><span data-it="Chiedi il prezzo">Ask the price</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+<a href="https://wa.me/393391371001?text=Hello%2C%20I%20would%20like%20to%20reserve%20%22Untitled%22%20by%20Gabriele%20Maquignaz." data-it-href="https://wa.me/393391371001?text=Buongiorno%2C%20vorrei%20prenotare%20%22Senza%20titolo%22%20di%20Gabriele%20Maquignaz." target="_blank" rel="noopener"><span data-it="Prenota quest'opera">Reserve this work</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+<a href="https://wa.me/393391371001?text=Hello%2C%20could%20you%20show%20me%20%22Untitled%22%20by%20Gabriele%20Maquignaz%20on%20a%20video%20call%3F" data-it-href="https://wa.me/393391371001?text=Buongiorno%2C%20potete%20mostrarmi%20%22Senza%20titolo%22%20di%20Gabriele%20Maquignaz%20in%20videochiamata%3F" target="_blank" rel="noopener"><span data-it="Vedila dal vivo in videochiamata">See it live on a video call</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+<a href="https://wa.me/393391371001?text=Hello%2C%20I%20would%20like%20to%20visit%20the%20atelier%20of%20Gabriele%20Maquignaz." data-it-href="https://wa.me/393391371001?text=Buongiorno%2C%20vorrei%20visitare%20l%27atelier%20di%20Gabriele%20Maquignaz." target="_blank" rel="noopener"><span data-it="Visita l'atelier">Visit the atelier</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+</nav>
+<div class="foot"><p>Boutique Art Gallery, Breuil-Cervinia</p><p>Atelier: <span data-it="Valtournenche, su appuntamento">Valtournenche, by appointment</span></p>
+<p><a href="tel:+393391371001">+39 339 137 1001</a><a href="https://maps.google.com/?q=Piazza%20Guide%20Maquignaz%2013%2C%2011021%20Breuil-Cervinia%20%28AO%29" target="_blank" rel="noopener" data-it="Mappa">Map</a><a href="https://www.gabrielemaquignaz.com" target="_blank" rel="noopener" data-it="Sito dell'artista">Artist website</a><button type="button" class="lang" lang="it" aria-label="Passa all'italiano">Italiano</button></p></div>
+</div></section>
+</main>
+
+<script>
+// Italian or English: from the phone's language, or from the button. T picks the right text
+let T;
+{
+  const box={get:()=>{try{return localStorage.getItem('lang')}catch{return null}},set:v=>{try{localStorage.setItem('lang',v)}catch{}}}, b=document.querySelector('.lang');
+  const it=(box.get()||navigator.language||'en').startsWith('it'); T=(en,ital)=>it?ital:en;
+  if(it){
+    document.documentElement.lang='it'; b.lang='en'; b.textContent='English'; b.setAttribute('aria-label','Switch to English');
+    for(const e of document.querySelectorAll('[data-it]')) if(e.dataset.it) e.textContent=e.dataset.it;
+    for(const e of document.querySelectorAll('[data-it-label]')) e.setAttribute('aria-label',e.dataset.itLabel);
+    for(const e of document.querySelectorAll('[data-it-alt]')) e.alt=e.dataset.itAlt;
+    for(const e of document.querySelectorAll('[data-it-href]')) e.href=e.dataset.itHref;
+  }
+  b.addEventListener('click',()=>{ box.set(it?'en':'it'); location.reload(); });
+}
+</script>
+<script type="module">
+import {light} from '../../engine/light.js';
+import {sculpture} from '../../engine/turn.js';
+light(document.getElementById('wall'),sculpture);
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const mv=document.getElementById('mv'), note=document.getElementById('nofar'), wait=document.getElementById('wait'), go=document.getElementById('wallgo'), around=document.getElementById('around');
+  const ua=navigator.userAgent, android=/Android/i.test(ua), phone=android||/iPhone|iPad/i.test(ua), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const memo={get:()=>{try{return sessionStorage.getItem('no-ar')}catch{return null}},set:v=>{try{v?sessionStorage.setItem('no-ar',v):sessionStorage.removeItem('no-ar')}catch{}}};
+  if(phone) note.innerHTML=T('This phone did not open AR. You can still turn the sculpture here with your finger.','Questo telefono non ha aperto la realtà aumentata. Puoi comunque girare la scultura qui con il dito.')
+    +(android?'<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">'+T('Install or update Google Play Services for AR','Installa o aggiorna Google Play Services per AR')+'</a> '+T('or','oppure')+' <button type="button" id="retry">'+T('try AR again','riprova')+'</button>':'<br>'+T('For AR, open this page in Safari.','Per la realtà aumentata, apri questa pagina in Safari.'));
+  const noAR=()=>{ note.style.display='block'; if(phone){ memo.set('1'); go.querySelector('span').textContent=T('Walk around it','Giraci intorno'); } };
+  const checkAR=n=>{ if(memo.get()) noAR(); else if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
+  document.getElementById('retry')?.addEventListener('click',()=>{ memo.set(''); location.reload(); });
+  // No 3D here, a failed download or no progress for 20 seconds: the picture simply stays
+  const photo=()=>{ if(!mv.loaded) wait.hidden=true; };
+  let stuck=setTimeout(photo,20000);
+  if(!document.createElement('canvas').getContext('webgl2')) photo();
+  mv.addEventListener('error',photo);
+  mv.addEventListener('progress',e=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); wait.textContent=T('Loading the sculpture… ','Carico la scultura… ')+Math.round(e.detail.totalProgress*100)+'%'; });
+  mv.addEventListener('load',()=>{ clearTimeout(stuck); wait.hidden=true; checkAR(8); });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') noAR(); });
+  for(const v of document.querySelectorAll('.small,#mv')) v.addEventListener('load',()=>v.parentElement.classList.add('solid'));
+  // The main button. With AR: the sculpture on the table. Without: a phone goes to the 3D view, a computer shows the note
+  go.addEventListener('click',()=>{ if(mv.canActivateAR&&!memo.get()) mv.activateAR(); else if(phone) around.scrollIntoView({behavior:calm?'auto':'smooth'}); else note.style.display='block'; });
+  // The four sides. After a turn with the finger, the nearest side is marked
+  const tabs=[...around.querySelectorAll('.tabs button')], mark=i=>tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===i)), full=Math.PI*2;
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{ mark(i); const now=mv.getCameraOrbit?.().theta||0, to=i*full/4; mv.cameraOrbit=(to+Math.round((now-to)/full)*full)+'rad 78deg 102%'; }));      // the short way round
+  mv.addEventListener('camera-change',e=>{ if(e.detail.source==='user-interaction') mark(((Math.round(mv.getCameraOrbit().theta/full*4)%4)+4)%4); });
+}
+</script>
+</body>
+</html>

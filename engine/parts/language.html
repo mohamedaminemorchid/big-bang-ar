@@ -1,0 +1,16 @@
+<script>
+// Italian or English: from the phone's language, or from the button. T picks the right text
+let T;
+{
+  const box={get:()=>{try{return localStorage.getItem('lang')}catch{return null}},set:v=>{try{localStorage.setItem('lang',v)}catch{}}}, b=document.querySelector('.lang');
+  const it=(box.get()||navigator.language||'en').startsWith('it'); T=(en,ital)=>it?ital:en;
+  if(it){
+    document.documentElement.lang='it'; b.lang='en'; b.textContent='English'; b.setAttribute('aria-label','Switch to English');
+    for(const e of document.querySelectorAll('[data-it]')) if(e.dataset.it) e.textContent=e.dataset.it;
+    for(const e of document.querySelectorAll('[data-it-label]')) e.setAttribute('aria-label',e.dataset.itLabel);
+    for(const e of document.querySelectorAll('[data-it-alt]')) e.alt=e.dataset.itAlt;
+    for(const e of document.querySelectorAll('[data-it-href]')) e.href=e.dataset.itHref;
+  }
+  b.addEventListener('click',()=>{ box.set(it?'en':'it'); location.reload(); });
+}
+</script>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}} – see it on your table</title>
+<meta name="description" content="{{title}}, a sculpture by {{artist}}, {{size}}. See it on your own table at its real size.">
+<meta name="theme-color" content="#1b1b1b">
+{{#demo}}<meta name="robots" content="noindex,nofollow">{{/demo}}
+{{>look.html}}
+<style>
+/* Only what a sculpture needs. Everything else is in parts/look.html, the same as the painting page */
+body{--room-h:clamp(240px,100svh - 372px,470px);--first:min(268px/var(--ow),(var(--room-h) - 110px)/var(--oh))}
+.stands .stage{--s:var(--first);height:var(--room-h);touch-action:pan-y;cursor:grab}.stands .stage:active{cursor:grabbing}.stands.lit .stage{touch-action:none}
+.stands .box{top:auto;bottom:70px}.stands>.stage>.art{inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.tabletop{position:absolute;left:50%;width:100vw;translate:-50% 0;top:calc(100% - 122px);height:1600px;pointer-events:none;border-top:1px solid #6d655d;background:radial-gradient(ellipse 340px 190px at calc(50% + var(--u)*140px) 40px,#5f5751,transparent),linear-gradient(#48413c,var(--room) 330px)}
+.standing{position:absolute;left:calc(var(--left)*var(--s));bottom:calc(var(--under)*-1*var(--s));width:calc(var(--pw)*var(--s));height:calc(var(--ph)*var(--s));translate:-50% 0;background:url(walk.webp) 0 66.667%/600% 400%;pointer-events:none}
+.stands.shown .standing,.solid>.standing{opacity:0;transition:opacity 0s .4s}.stands .tall{top:0;bottom:0}
+.scale>div{--s:min(var(--first),226px/max(var(--oh),var(--th)),92cqw/(var(--ow) + var(--tw) + 5));height:calc(max(var(--oh),var(--th))*var(--s) + 12px)}
+.scale .box{left:calc(50% - (var(--tw) + 5)/2*var(--s));bottom:0}.scale svg{left:calc(50% + (var(--ow) + 5)/2*var(--s));width:calc(var(--tw)*var(--s));height:calc(var(--th)*var(--s));translate:-50% 0;overflow:visible}.scale svg path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+.scale model-viewer{opacity:0;transition:opacity .35s}.scale .solid model-viewer{opacity:1}
+.around .near{background:radial-gradient(circle at 34% 24%,#716a63 0,#45413d 45%,#26231f 100%)}.around #mv{inset:0;width:100%;height:100%;translate:none;cursor:grab}
+.around .near .standing{--s:calc(min(100vw - 40px,480px)*.72/var(--ow));left:50%;bottom:24%}.around .tell{min-height:0}
+</style>
+</head>
+<body style="--ow:{{outer_w}};--oh:{{outer_h}};--view:{{view_cm}};--pw:{{pic_w}};--ph:{{pic_h}};--left:{{left}};--under:{{under}}">
+<main>
+<section class="wall stands" id="wall" data-src="model.glb" data-axis="{{axis}}">
+<header class="top"><img src="../../signature-light.png" alt="{{artist}}"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
+<div class="stage">
+<div class="tabletop"></div>
+<canvas class="art" aria-hidden="true"></canvas>
+<div class="box"><div class="standing" role="img" aria-label="{{title}}, {{artist}}. {{description}}"></div>
+<div class="size tall" aria-hidden="true"><i></i><i></i><span>{{tall}} cm</span><i></i><i></i></div>
+</div>
+<div class="lampdot" aria-hidden="true"></div>
+</div>
+<div class="col name"><h1 data-it="{{title_it}}">{{title}}</h1><p class="by">{{artist}}, <span data-it="scultura">sculpture</span>{{#year}}, {{year}}{{/year}}</p>
+<div class="acts">
+<button type="button" class="big" id="wallgo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v9L12 20l-8-4.500v-9zM4 6.500l8 4.500 8-4.500M12 11v9"/></svg><span data-it="Vedila sul tuo tavolo">See it on your table</span></button>
+<button type="button" class="line" id="lightgo" aria-pressed="false" data-it="Tocca la luce" hidden>Touch the light</button>
+<label class="turn" hidden><span data-it="Trascina la lampada sulla scultura, o girala qui">Drag the lamp over the sculpture, or turn it here</span><input type="range" min="0" max="360" value="233"></label>
+<div class="nofar" id="nofar" data-it="Apri questa pagina sul telefono per mettere la scultura sul tuo tavolo.">Open this page on your phone to stand the sculpture on your table.</div>
+</div>
+{{#demo}}<p class="demo" data-it="Demo. Dettagli non ancora confermati dall'artista">Demo. Details are not confirmed by the artist yet</p>{{/demo}}</div>
+</section>
+
+<section class="col sofa">
+<h2 data-it="{{#small}}Accanto a una bottiglia{{/small}}{{#large}}Accanto a una sedia{{/large}}">{{#small}}Beside a wine bottle{{/small}}{{#large}}Beside a chair{{/large}}</h2>
+<div class="true scale" style="{{#small}}--tw:7.5;--th:30{{/small}}{{#large}}--tw:45;--th:85{{/large}}"><div><div class="box"><div class="standing" role="img" aria-label="The sculpture and a thing everybody knows, drawn to scale" data-it-label="La scultura e un oggetto comune, in scala"></div>
+<model-viewer class="small" src="model.glb" alt="" aria-hidden="true" loading="lazy" field-of-view="20deg" min-field-of-view="10deg" camera-target="{{mid_x}}m {{mid_y}}m 0m" camera-orbit="0deg 88deg {{radius_m}}m" min-camera-orbit="auto auto 0.05m" max-camera-orbit="auto auto 99m" shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none"></model-viewer></div>
+{{#small}}<svg aria-hidden="true" viewBox="0 0 75 300" fill="#35312e" stroke="#a79d93" stroke-linejoin="round"><path d="M25 1h25v13h-2v64c0 27 26 32 26 62v149c0 7-3 10-10 10H11c-7 0-10-3-10-10V140c0-30 26-35 26-62V14h-2zM27 14h21M27 58h21"/></svg>{{/small}}
+{{#large}}<svg aria-hidden="true" viewBox="0 0 45 85" fill="none" stroke="#a79d93" stroke-linejoin="round" stroke-linecap="round"><path d="M4 84V1h4l2 43h32v40M4 44h6M4 50h38M10 50v34"/></svg>{{/large}}</div></div>
+<p>{{size}}. {{#small}}<span data-it="La bottiglia è alta circa 30 cm.">The bottle is about 30 cm high.</span>{{/small}}{{#large}}<span data-it="La sedia è alta circa 85 cm.">The chair is about 85 cm high.</span>{{/large}} <span data-it="Sul telefono appare in questa misura reale.">On your phone it appears at this real size.</span></p>
+{{#demo}}<p data-it="Misura da confermare.">Size to be confirmed.</p>{{/demo}}
+{{#technique}}<p>{{technique}}</p>{{/technique}}{{#series}}<p>{{series}}</p>{{/series}}{{#where}}<p>{{where}}</p>{{/where}}
+</section>
+
+<section class="col closer around" id="around">
+<h2 data-it="Giraci intorno">Walk around it</h2>
+<div class="near"><div class="standing"></div><p class="wait" id="wait" role="status" data-it="Carico la scultura…">Loading the sculpture…</p>
+<model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="{{title}}, a sculpture by {{artist}}. {{description}}" loading="eager"
+ ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+ camera-controls disable-zoom disable-pan touch-action="pan-y" camera-orbit="0deg 78deg 102%" min-camera-orbit="auto 20deg 60%" max-camera-orbit="auto 92deg 110%"
+ shadow-intensity="1" shadow-softness="0.7" exposure="1" environment-image="neutral" interaction-prompt="none" interpolation-decay="160"><button slot="ar-button" hidden></button></model-viewer></div>
+<div class="tabs"><button type="button" aria-pressed="true" data-it="Fronte">Front</button><button type="button" aria-pressed="false" data-it="Lato">Side</button><button type="button" aria-pressed="false" data-it="Retro">Back</button><button type="button" aria-pressed="false" data-it="Altro lato">Other side</button></div>
+<p class="tell" data-it="Girala con il dito, o scegli un lato.">Turn it with your finger, or choose a side.</p>
+</section>
+
+{{>yours.html}}
+</main>
+
+{{>language.html}}
+<script type="module">
+import {light} from '../../engine/light.js';
+import {sculpture} from '../../engine/turn.js';
+light(document.getElementById('wall'),sculpture);
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const mv=document.getElementById('mv'), note=document.getElementById('nofar'), wait=document.getElementById('wait'), go=document.getElementById('wallgo'), around=document.getElementById('around');
+  const ua=navigator.userAgent, android=/Android/i.test(ua), phone=android||/iPhone|iPad/i.test(ua), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const memo={get:()=>{try{return sessionStorage.getItem('no-ar')}catch{return null}},set:v=>{try{v?sessionStorage.setItem('no-ar',v):sessionStorage.removeItem('no-ar')}catch{}}};
+  if(phone) note.innerHTML=T('This phone did not open AR. You can still turn the sculpture here with your finger.','Questo telefono non ha aperto la realtà aumentata. Puoi comunque girare la scultura qui con il dito.')
+    +(android?'<br><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">'+T('Install or update Google Play Services for AR','Installa o aggiorna Google Play Services per AR')+'</a> '+T('or','oppure')+' <button type="button" id="retry">'+T('try AR again','riprova')+'</button>':'<br>'+T('For AR, open this page in Safari.','Per la realtà aumentata, apri questa pagina in Safari.'));
+  const noAR=()=>{ note.style.display='block'; if(phone){ memo.set('1'); go.querySelector('span').textContent=T('Walk around it','Giraci intorno'); } };
+  const checkAR=n=>{ if(memo.get()) noAR(); else if(mv.canActivateAR) note.style.display='none'; else if(n>0) setTimeout(checkAR,500,n-1); else note.style.display='block'; };   // phones need a moment to answer
+  document.getElementById('retry')?.addEventListener('click',()=>{ memo.set(''); location.reload(); });
+  // No 3D here, a failed download or no progress for 20 seconds: the picture simply stays
+  const photo=()=>{ if(!mv.loaded) wait.hidden=true; };
+  let stuck=setTimeout(photo,20000);
+  if(!document.createElement('canvas').getContext('webgl2')) photo();
+  mv.addEventListener('error',photo);
+  mv.addEventListener('progress',e=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); wait.textContent=T('Loading the sculpture… ','Carico la scultura… ')+Math.round(e.detail.totalProgress*100)+'%'; });
+  mv.addEventListener('load',()=>{ clearTimeout(stuck); wait.hidden=true; checkAR(8); });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') noAR(); });
+  for(const v of document.querySelectorAll('.small,#mv')) v.addEventListener('load',()=>v.parentElement.classList.add('solid'));
+  // The main button. With AR: the sculpture on the table. Without: a phone goes to the 3D view, a computer shows the note
+  go.addEventListener('click',()=>{ if(mv.canActivateAR&&!memo.get()) mv.activateAR(); else if(phone) around.scrollIntoView({behavior:calm?'auto':'smooth'}); else note.style.display='block'; });
+  // The four sides. After a turn with the finger, the nearest side is marked
+  const tabs=[...around.querySelectorAll('.tabs button')], mark=i=>tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===i)), full=Math.PI*2;
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{ mark(i); const now=mv.getCameraOrbit?.().theta||0, to=i*full/4; mv.cameraOrbit=(to+Math.round((now-to)/full)*full)+'rad 78deg 102%'; }));      // the short way round
+  mv.addEventListener('camera-change',e=>{ if(e.detail.source==='user-interaction') mark(((Math.round(mv.getCameraOrbit().theta/full*4)%4)+4)%4); });
+}
+</script>
+</body>
+</html>

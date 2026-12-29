@@ -25,7 +25,7 @@ export function cameraView(box) {
     art.style.width = w + 'px';
     art.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${turn}rad)`;
     art.style.filter = `brightness(${light.toFixed(2)}) drop-shadow(0 ${w * .02}px ${w * .03}px rgba(0,0,0,.55))`;
-    dist.value = metres; label.textContent = `You are ${metres.toFixed(1)} m from the wall`;
+    dist.value = metres; label.textContent = document.documentElement.lang === 'it' ? `Sei a ${metres.toFixed(1).replace('.', ',')} m dalla parete` : `You are ${metres.toFixed(1)} m from the wall`;
   }
   // match the light of the room
   const tiny = document.createElement('canvas'); tiny.width = tiny.height = 12; const tc = tiny.getContext('2d', { willReadFrequently: true });

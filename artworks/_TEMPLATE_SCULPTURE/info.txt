@@ -1,0 +1,17 @@
+# For a sculpture. Copy this folder, give it the artwork's name (small letters and -), and fill this in.
+# Then add the 3D scan:
+#   model.glb         needed: one object with one colour picture, exported from a scan app as GLB
+type: sculpture
+title:
+artist: Gabriele Maquignaz
+year:
+technique:
+series:
+# Measured from the ground to the highest point. It sets the real size in AR, so never guess it
+height_cm:
+# Which side looks at the visitor first, in degrees
+turn: 0
+where:
+description:
+# yes = hidden from search and marked as a demo. no = finished
+demo: yes

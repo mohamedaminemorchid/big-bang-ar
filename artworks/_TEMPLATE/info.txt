@@ -24,4 +24,7 @@ video:
 description:
 # yes = hidden from search and marked as a demo. no = finished
 demo: yes
-paint_burst: yes
+# yes = made by a shot: it comes first on the home page. burst_center says where the shot hit, from the left
+# and from the top, 0 to 1, like 0.487 0.436. Then the shot plays on the page. Square paintings only
+paint_burst: no
+burst_center:

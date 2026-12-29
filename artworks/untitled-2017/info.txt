@@ -16,3 +16,8 @@ video:
 description: A mask-like face with dripping paint, in a painted frame
 demo: yes
 paint_burst: no
+touch_light: yes
+# Come closer: name | place, in percent from the left and from the top (a third number says how close, 3.3 is normal) | what you see there | the name and the text in Italian
+look_1: Eyes | 50 41 | One eye is empty, the other runs with blue and white paint. | Occhi | Un occhio è vuoto, dall'altro colano il blu e il bianco.
+look_2: Drips | 17 14 | Yellow paint runs down over the frame, so the painting has no real edge. | Colature | Il giallo cola sulla cornice: il quadro non ha un vero bordo.
+look_3: Signature | 76 82 2.4 | He signed and dated the frame itself, not the canvas. | Firma | Ha firmato e datato la cornice, non la tela.

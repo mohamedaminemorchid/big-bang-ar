@@ -1,0 +1,22 @@
+# The artist, for the home page. Facts from www.gabrielemaquignaz.com and the press, read on 28 December 2026.
+# Ask the artist to confirm them. Write only what is true and what he agrees to.
+# "_it" is the Italian text. In the lists, | goes between the parts: English parts first, then the Italian ones.
+what: Painter and sculptor, from the foot of the Matterhorn
+what_it: Pittore e scultore, ai piedi del Cervino
+quote: With this mystical and spiritual gesture I was the first to imprint the Big Bang on canvas, forever, in the history of art
+# Exact source of the quote: the first screen of quote_link, read again on 28 December 2026. The English is our translation. Without a source, no quote
+quote_link: https://www.gabrielemaquignaz.com/
+quote_it: Con questo gesto mistico e spirituale ho impresso per primo e per sempre nella storia dell'arte il Big Bang sulla tela
+life: Born in Aosta in 1972, he grew up in the shadow of the Matterhorn. He works with oil, iron, steel, bronze, wood and resin. His bronze Primitif stands outdoors at 2,450 metres, above Valtournenche.
+life_it: Nato ad Aosta nel 1972, è cresciuto all'ombra del Cervino. Lavora con olio, ferro, acciaio, bronzo, legno e resine. Il suo bronzo Primitif è esposto all'aperto a 2.450 metri, sopra Valtournenche.
+gesture: Jars of paint hang in front of the canvas. One shot, and the colour is born
+gesture_it: Barattoli di colore sospesi davanti alla tela. Uno sparo, e nasce il colore
+series_1: Big Bang | The birth of space and time | Big Bang | Nascita dello spazio-tempo
+series_2: Door to the Beyond | Going past space and time | Porta dell'Aldilà | Il superamento dello spazio-tempo
+series_3: Sculptures | Faces, bodies, matter | Sculture | Volti, corpi, materia
+show_1: 2026 | Venice | Big Bang. Poetica della creazione, at the close of the Art Biennale | Venezia | Big Bang. Poetica della creazione, al finissage della Biennale Arte
+show_2: 2026 | Genoa | Palazzo Doria Spinola | Genova | Palazzo Doria Spinola
+show_3: 2024 | Venice | Art Biennale, Grenada Pavilion | Venezia | Biennale Arte, Padiglione Grenada
+show_4: 2024 | Aosta | Church of San Lorenzo | Aosta | Chiesa di San Lorenzo
+show_5: 2022 | Milan | Lattuada Gallery | Milano | Lattuada Gallery
+shows_link: https://www.gabrielemaquignaz.com/exhibitions/
