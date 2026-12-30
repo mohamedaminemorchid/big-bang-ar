@@ -7,12 +7,12 @@
 <meta name="description" content="{{title}} by {{artist}}, {{size}}. See it on your own wall at its real size.">
 <meta name="theme-color" content="#1b1b1b">
 {{#demo}}<meta name="robots" content="noindex,nofollow">{{/demo}}
-{{#burst}}<link rel="preload" as="image" href="poster.jpg"><link rel="preload" as="script" href="../../engine/paint-burst.js">{{/burst}}
+{{#burst}}<link rel="preload" as="image" href="poster.jpg">{{/burst}}
 {{>look.html}}
 </head>
 <body style="--w:{{width_cm}};--h:{{height_cm}};--ow:{{outer_w}};--oh:{{outer_h}};--view:{{view_cm}}">
 <main>
-<section class="wall{{#round}} round{{/round}}" id="wall" data-src="model.glb">
+<section class="wall{{#round}} round{{/round}}{{#burst}} born{{/burst}}" id="wall" data-src="model.glb">
 <header class="top"><img src="../../signature-light.png" alt="{{artist}}"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
 <div class="stage">
 <div class="box"{{#burst}} data-shot="poster.jpg" data-center="{{burst}}" data-frame="{{edge}}"{{/burst}}><div class="hung"></div><img class="still" src="poster.jpg" alt="{{title}}, {{artist}}. {{description}}">
@@ -32,7 +32,7 @@
 <button type="button" class="big" id="wallgo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="7.5" width="8" height="9"/></svg><span data-it="Vedilo sulla tua parete">See it on your wall</span></button>
 {{#touch_light}}<button type="button" class="line" id="lightgo" aria-pressed="false" data-it="Tocca la luce" hidden>Touch the light</button>
 <label class="turn" hidden><span data-it="Trascina la lampada sul quadro, o girala qui">Drag the lamp over the painting, or turn it here</span><input type="range" min="0" max="360" value="233">{{#light_note}}<small data-it="{{light_note_it}}">{{light_note}}</small>{{/light_note}}</label>{{/touch_light}}
-{{#video_kind}}<button class="line" id="watch" type="button" data-it="Guarda lo sparo">Watch the shot</button>{{/video_kind}}{{#burst}}<button class="line" id="replay" type="button" data-it="Rivedi lo sparo">Replay the shot</button>{{/burst}}
+{{#video_kind}}<button class="line" id="watch" type="button" data-it="Guarda lo sparo">Watch the shot</button>{{/video_kind}}{{#burst}}<div class="again"><button class="line" id="replay" type="button" data-it="Rivedi lo sparo">Replay the shot</button><button class="line" id="slow" type="button" data-it="Al rallentatore">Slow motion</button></div>{{/burst}}
 <div class="nofar" id="nofar" data-it="Apri questa pagina sul telefono per appendere il quadro alla tua parete.">Open this page on your phone to hang the painting on your wall.</div>
 </div>
 {{#demo}}<p class="demo" data-it="Demo. Dettagli non ancora confermati dall'artista">Demo. Details are not confirmed by the artist yet</p>{{/demo}}</div>

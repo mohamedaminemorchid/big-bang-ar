@@ -265,7 +265,7 @@ def write_home(done, cfg):
     boom, burst, flat = "", "", [d for d in done if d[1]["shape"] != "sculpture"]
     if flat:
         s, i = flat[0]; burst = s if i.get("burst_center") else ""; w, h = Image.open(ROOT / "works" / s / "poster.jpg").size
-        shot = f' data-shot="works/{s}/poster.jpg" data-center="{i["burst_center"]}"' if burst else ""
+        shot = f' data-shot="works/{s}/poster.jpg" data-center="{i["burst_center"]}" data-bags="no"' if burst else ""
         boom = f'<div class="boom" style="--r:{w / h:.4f}"{shot}><img class="photo" src="works/{s}/poster.jpg" width="{w}" height="{h}" alt="{html.escape(i["title"] + ", " + i["artist"], quote=True)}"></div>'
     works = len(done)
     values = {**cfg, **artist, **{k: quote(t) for k, t in (("whatsapp_text", f"Hello, I'm interested in the works of {done[0][1]['artist']}."), ("whatsapp_text_it", f"Buongiorno, mi interessano le opere di {done[0][1]['artist']}."))} } if works else {**cfg, **artist}

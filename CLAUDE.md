@@ -34,7 +34,7 @@ phone             iPhone: Quick Look | Android: WebXR or Scene Viewer | no AR: c
 | `engine/parts/` | Pieces that the two pages share. `{{>file}}` puts one in |
 | `engine/page.html` | Artwork page. `{{field}}` inserts text, `{{#field}}...{{/field}}` shows a part only if the field has a value |
 | `engine/home.html`, `engine/wall.js` | Home page. One artwork: goes straight to it. Two or more: a first screen with the shot, then `#gallery` (all works), then the artist. `wall.js` is optional: the page is complete without it |
-| `engine/paint-burst.js`, `engine/parts/shot.html` | The shot on the Big Bang page and the home page. `paint-burst.js` draws it, `shot.html` decides when it plays and brings the photo back |
+| `engine/paint-burst-new.js`, `engine/parts/shot.html` | The shot on the Big Bang page and the home page. `paint-burst-new.js` draws it (`paint-burst.js` is the older effect, kept as a backup, no page uses it), `shot.html` decides when it plays and brings the photo back |
 | `engine/artist.txt` | Facts, quote and exhibitions on the home page. Change them here, and only with facts the artist agrees to |
 | `engine/camera.js` | Camera view for phones without AR. Size comes from the distance to the wall |
 | `engine/settings.txt` | Site address and gallery contacts used on every page |
@@ -116,7 +116,10 @@ AR needs HTTPS, so test AR on the live site. The local page is enough for 3D, te
 - Paintings hang on the wall, sculptures stand on a plinth. The order is: a painting with `paint_burst`, other paintings, sculptures.
 - `works/<name>/walk.webp` holds 24 pictures of a sculpture from the side to the other side, so it turns as the visitor walks past. The engine makes it.
 - Never hide a picture without a way back. The page was black once because of that. The shot hides the photo, so `shot.html` brings it back when: the phone has no WebGL2 or uses "less motion", the file is missing, nothing is ready after 3 seconds, or the animation stops moving.
-- The shot needs `burst_center` in `info.txt` and a square painting. The end picture and the real one must be at the same place: `data-frame` is the frame edge divided by the width. The closed cut in `paint-burst.js` is drawn for the Big Bang of 2023; for another painting use `slit: false`.
+- The shot plays by itself once per visit (one browser tab, `sessionStorage`), counted for each page. After that only "Replay the shot" and "Slow motion" on the painting page play it, and the effect file is not even downloaded before a tap.
+- The home page plays it without paint bags (`data-bags="no"`, written by `build.py`) and without a frame.
+- A painting with a shot has the class `born`: on a computer it is 60% of the screen height, with the light behind it and the buttons beside the title. The other paintings keep the normal size.
+- The shot needs `burst_center` in `info.txt` and a square painting. The end picture and the real one must be at the same place: `data-frame` is the frame edge divided by the width. The closed cut in `paint-burst-new.js` is drawn for the Big Bang of 2023; for another painting use `slit: false`.
 - The quote has its source in `artist.txt` (`quote_link`) and on the page. No source, no quote.
 - "All works" on every page goes to `#gallery`. Do not link it to the top of the home page.
 - Every work in the gallery uses one scale, `--cm`, from the real sizes in `info.txt`. The "50 cm" line uses it too.

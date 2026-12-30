@@ -47,7 +47,14 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 .lit .size,.turned .size{opacity:0}.lit .stage{touch-action:none;cursor:grab}.lit #mv{pointer-events:none}model-viewer{--poster-color:transparent;--progress-bar-height:0px;background:transparent}
 .lampdot{position:absolute;left:calc(50% + var(--u)*50%);top:calc(50% + var(--v)*50%);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--lamp);border:3px solid var(--copper);pointer-events:none;opacity:0;scale:.5;transition:opacity .2s,scale .2s}.lit .lampdot{opacity:1;scale:1}
 .wait{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:15px}
-.name h1{font-size:52px}@media(max-width:340px){.name h1{font-size:40px}}.name .by{margin-top:6px;font-size:17px;font-weight:300;color:var(--soft)}.acts{display:grid;gap:10px;margin-top:22px}
+.name h1{font-size:52px}@media(max-width:340px){.name h1{font-size:40px}}.name .by{margin-top:6px;font-size:17px;font-weight:300;color:var(--soft)}.acts{display:grid;gap:10px;margin-top:22px}.again{display:grid;grid-template-columns:1fr 1fr;gap:10px}.again .line{padding-inline:4px}
+/* A painting made by a shot hangs in the middle, so the paint can fly to both sides of the screen. On a computer: 60% of the screen height, the light right behind it, and the buttons beside the title */
+@media(min-width:375px){.born .stage .box{left:50%}}
+@media(min-width:900px) and (min-height:500px){
+ .born{background:radial-gradient(circle at 50% calc(104px + 30svh),#7d756d 0,#6a635c 32svh,#45413d 52svh,var(--room) 92svh)}
+ .born .stage{--s:min(60svh/var(--oh),72vw/var(--ow));height:calc(44px + var(--oh)*var(--s) + 32px);max-width:none}.born .stage .box{top:44px}
+ .born .name{max-width:920px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:56px}.born .acts{grid-area:1/2/4;margin-top:8px;align-content:start}
+}
 .turn{display:block;padding-top:4px}.turn input{display:block;width:100%;height:44px;margin:0;accent-color:var(--arrow)}.turn small{display:block;font-size:15px;color:var(--soft)}
 .nofar{display:none;font-size:16px}.nofar a,.nofar button{font-weight:500;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.demo{font-size:14px;text-wrap:pretty;font-weight:300;color:var(--soft);margin-top:14px}
 
