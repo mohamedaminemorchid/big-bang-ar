@@ -119,7 +119,7 @@ AR needs HTTPS, so test AR on the live site. The local page is enough for 3D, te
 - `works/<name>/walk.webp` holds 24 pictures of a sculpture from the side to the other side, so it turns as the visitor walks past. The engine makes it.
 - Never hide a picture without a way back. The page was black once because of that. The shot hides the photo, so `shot.html` brings it back when: the phone has no WebGL2 or uses "less motion", the file is missing, nothing is ready after 3 seconds, or the animation stops moving.
 - The shot plays by itself once per visit (one browser tab, `sessionStorage`), counted for each page. After that only "Replay the shot" (both pages) and "Slow motion" (painting page) play it, and the effect file is not even downloaded before a tap.
-- The effect draws fewer points while it moves and full quality at the end. Measured on 30 December, M1 Mac, 1440 x 900 at x2, Safari's engine: about 60 frames per second, 33 before.
+- The effect draws fewer points while it moves and full quality at the end. Measured on 30 December with the liquid paint, home page, M1 Mac, 1440 x 900 at x2: whole shot about 57 frames per second in Safari's engine and 48 in Chrome. The liquid second is the heaviest part: about 42 in Safari's engine and 45 in Chrome on a first visit. Chrome then draws only 0.4 million points, so the end of the movement is softer. Keep the whole shot above 45.
 - The home page plays the same full shot as the painting page, with bags, bullet and frame, and has its own "Replay the shot".
 - In a background tab, or when Safari opens a page early, the animation stands still. So the shot waits until the page is really seen, and counts as played only when it has landed.
 - Slow connection: after 3 seconds the photo shows. The shot still plays when it is ready, up to 9 seconds later, if the visitor has not touched the page. `photo.jpg` loads only after the shot (`data-srcset`).
@@ -169,34 +169,8 @@ The engine does not straighten photos or join the close ones yet. For the mask t
 - **One permanent page per artwork.** It is used for the QR code, WhatsApp, Instagram and the catalogue.
 - **Flutter only later,** and only for a private app for the artist or gallery.
 
-## Next steps, in order
-
-**1. Finish the demo**
-- [ ] Confirm the latest mask page on an iPhone, beside the real painting
-- [ ] Test full AR on one newer Android phone
-- [ ] Add one large Big Bang from real photos
-- [ ] Add an engine step that straightens the photo and joins the 4 close ones
-
-**2. Get permission** (a person does this, not code)
-- [ ] The artist or gallery agrees in writing to the photos, titles, contacts and use of the signature
-
-**3. Make it ready for real visitors**
-- [ ] Final web address, owned by the client. Do this before printing any QR code
-- [ ] Hosting that allows business use. Check the terms: free plans, GitHub Pages included, can limit it
-- [ ] Move original photos out of the public repository
-- [ ] Pages in Italian and English. Most text is English only now
-- [ ] Serve the fonts and `model-viewer` from our own site, not Google Fonts and jsDelivr
-- [ ] Privacy page, and simple statistics without cookies: page opens, AR opens, WhatsApp taps
-- [ ] Automatic checks for the engine: wrong size, missing photo, wall setting in the USDZ, QR code opens the right page
-- [ ] Remove old test files: `gallery.html`, `animal-test.html`, `test-animal.*`, and the old `painting*.glb` files if nothing uses them
-- [ ] Merge into `main` and publish from `main`
-
-**4. Paid pilot**
-- [ ] 5 to 10 artworks, QR cards with a short typed address under the code
-- [ ] After the pilot, use the statistics to decide on Supabase and an upload form
-
 ## Before you publish
 
 Ask before you push, merge, or add another person's photos. The site updates on every push that touches `engine/` or `artworks/`.
 
-If `CLAUDE.local.md` exists, read it too. It holds private notes and must never be committed.
+If `CLAUDE.local.md` exists, read it too. It holds the plan and private notes, and must never be committed.

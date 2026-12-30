@@ -146,7 +146,7 @@ void main(){
   float r=length(vL),g=(.1+.76*(1.-exp(-uT*6.5)));vec2 n=vL/g;float s=vK*13.7;
   float w=fbm(n*2.+s),f=fbm(n*2.6+w*2.1+s+vec2(uT*.6,0.)),edge=1.-smoothstep(.42,.93,r/g+.5*(w-.5));
   float life=smoothstep(.025,.1,uT)*(1.-smoothstep(.3,.62,uT));
-  float mist=smoothstep(.3,.78,f)*edge*life*(.56-.03*vK);
+  float mist=smoothstep(.3,.8,f)*edge*life*(.5-.03*vK);
   float ridge=1.-abs(2.*fbm(n*3.1+vec2(w,-w)*1.5+s*2.)-1.),thin=smoothstep(.945,.985,ridge)*smoothstep(.45,.62,ns(n*2.3+s))*(1.-smoothstep(.34,.66,r/g))*life;
   float ridge2=1.-abs(2.*fbm(n*3.1+vec2(w,-w)*1.5+s*2.+vec2(.012,.02))-1.);
   float hue=ns(n*1.5+s*1.9)+.25*(f-.5);
@@ -170,8 +170,8 @@ void main(){
   float s=float(vI)*7.3;vec3 paint=vI==0?vec3(.80,.035,.04):vI==1?vec3(.93,.25,.02):vec3(.035,.03,.03);
   vec2 p=vL;float px=fwidth(p.y);
   float hit=vHit,push=hit>0.?1.-exp(-hit*26.):0.;
-  float tear=length(p*vec2(1.,.75))-push*(.02+hit*.42)*(.6+.8*ns(p*42.+float(vI)*9.));   // it opens from the bullet hole
-  p.x/=1.+push*1.05*exp(-p.y*p.y*190.);p.y/=1.+push*.12;                                 // and swells first
+  float tear=length(p*vec2(1.,.75))-push*(.02+hit*1.25)*(.6+.8*ns(p*42.+float(vI)*9.));   // it opens from the bullet hole
+  p.x/=1.+push*.55*exp(-p.y*p.y*95.);p.y/=1.+push*.12;                                 // and swells first
   float w=.031+.0022*sin(p.y*38.+s)+.0015*sin(p.y*91.+s);               // soft, uneven sides
   float bag=box(p,vec2(w+.004,.117),.004),in_=box(p-vec2(0.,-.004+.0),vec2(w,.106),.013+.01*ns(vec2(p.y*30.,s)));
   float A=1.-smoothstep(-px,px,bag),F=1.-smoothstep(-px,px*1.5,in_);
@@ -186,7 +186,7 @@ void main(){
   c+=A*.35*(1.-smoothstep(.0,.0022,abs(p.y-.111)))+A*.35*(1.-smoothstep(0.,.0018,abs(p.y+.113)));
   if(p.y>.114){float t=1.-smoothstep(.0006,.0006+px,abs(p.x));if(t*.62>al){al=t*.62;c=vec3(.5,.48,.45);}}
   if(hit>0.){float k=smoothstep(-px,px,tear);c+=paint*.8*(1.-smoothstep(0.,.006,tear));al*=k;
-    if(p.y<.112)al*=(p.y<.05+.03*ns(vec2(p.x*90.,s)))?1.-smoothstep(.16,.3,hit):1.-smoothstep(1.3,1.7,hit);else al*=1.-smoothstep(1.3,1.7,hit);}
+    if(p.y<.112)al*=(p.y<.05+.03*ns(vec2(p.x*90.,s)))?1.-smoothstep(.05,.13,hit):1.-smoothstep(1.3,1.7,hit);else al*=1.-smoothstep(1.3,1.7,hit);}
   c*=.42+.68*uLight;o=vec4(clamp(c,0.,1.)*al,al);
 }`;
 // a lead slug, about 18 mm on an 80 cm canvas, with the air it pushes
@@ -218,12 +218,69 @@ void main(){
   vec3 hot=mix(vec3(1.,.42,.1),vec3(1.,.93,.75),clamp(fl,0.,1.));
   o=vec4(vec3(.66,.63,.6)*sm,sm)*(1.-min(fl,1.))+vec4(hot*fl,min(1.,fl*.8));
 }`;
+// wet paint: three liquid bursts, one per bag, followed ray by ray so they have real shape, light and shine
+const WET_V = COMMON + CAMERA + `in vec2 aQ;out vec3 vP;
+void main(){vP=vec3(uC.x-.5,.5-uC.y,.36)+transpose(uR)*vec3(aQ*vec2(.9,.72),.1);gl_Position=project(vP);}`;
+const WET_F = COMMON + `in vec3 vP;out vec4 o;
+uniform mat3 uR;uniform vec3 uPush;uniform float uD,uS,uLight;uniform highp sampler3D uN;
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture(uN,(i+f+.5)/32.).r;}
+vec3 kW;
+float bag(vec3 p,float j){
+  float a=uS-.06*j;if(a<=0.)return 9.;
+  float g=1.-exp(-a*6.),R=.022+(.20+.015*j)*g+.03*a;
+  vec3 c=vec3(uC.x-.5+(j-1.)*.022,.5-uC.y-.16*a*a,.4-.12*j+.03*g);
+  vec3 q=p-c;q.y*=.9;float l=length(q);if(l>R*3.4)return l-R*3.;
+  vec3 d=q/max(l,1e-4);float s=j*11.3;
+  // long towards the gun, wide to the sides, short towards the cloth
+  float away=R*(.74+1.75*g*pow(max(d.z,0.),1.6)-.2*max(-d.z,0.)),x=l/away;
+  float n=n3(d*3.1+s)*.5+n3(d*7.4+s*1.7)*.36+n3(d*15.+s)*.2,k=l/7.+.004;
+  float edge=(x-.2)*.95+(n3(p*24.-d*a*3.+s)-.5)*(.1+.16*g)-n*1.02;               // outline: fingers of paint
+  float gap=a<.1?0.:smoothstep(.1,.6,a)*(n3(d*2.3+s*2.+x*.6)*1.5-.42+.55*smoothstep(.5,1.3,a)),env=(edge-.14+.75*gap)*k;
+  if(env>.012)return env;
+  float open_=smoothstep(.06,.42,a);                                                // the mass opens...
+  float core=(edge+.1+.62*open_)*k;
+  vec3 P=d*(4.6+1.5*x)+s*1.3;vec2 uv=vec2(n3(P),n3(P+17.7))-.5,uv2=vec2(n3(P*1.9+5.),n3(P*1.9+31.))-.5;
+  float bead=n3(d*21.+x*5.+s),w=(.08-.052*smoothstep(.12,.8,a))*(.1+1.8*bead)*(1.3-.5*x);
+  float str=min((length(uv)-w)*l/8.,(length(uv2)-w*.8)*l/15.);
+  return min(core,max(str,env));
+}
+float map(vec3 p){
+  float a=bag(p,0.),b=bag(p,1.),c=bag(p,2.);
+  kW=exp(-vec3(a,b,c)*130.);kW/=kW.x+kW.y+kW.z+1e-6;
+  float k=.006,m=min(a,b),h=max(k-abs(a-b),0.)/k;m-=h*h*k*.25;h=max(k-abs(m-c),0.)/k;m=min(m,c)-h*h*k*.25;
+  return max(m,.0025-p.z);
+}
+void main(){
+  vec3 eye=transpose(uR)*(vec3(0.,0.,uD)-uPush),rd=normalize(vP-eye),C=vec3(uC.x-.5,.5-uC.y,.34);
+  float B=.1+.72*(1.-exp(-uS*6.)),b=dot(eye-C,rd),h=b*b-dot(eye-C,eye-C)+B*B;if(h<0.)discard;h=sqrt(h);
+  float t=-b-h,end=-b+h,d=1.;vec3 p;bool hit=false;
+  t+=.012*h1(gl_FragCoord.xy);
+  for(int i=0;i<44;i++){p=eye+rd*t;d=map(p);if(d<.0016){hit=true;break;}t+=max(d,.0026);if(t>end)break;}
+  if(!hit)discard;
+  map(p);vec3 w=kW;vec2 e=vec2(1.,-1.)*.0022;
+  vec3 n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
+  vec3 V=-rd,N=uR*n,E=uR*V,L=normalize(vec3(-.35,.75,.62)),H=normalize(L+E),Q=reflect(-E,N);
+  vec3 c=w.x*vec3(.80,.022,.028)+w.y*vec3(1.,.29,.012)+w.z*vec3(.028,.022,.021);
+  float df=clamp(dot(N,L)*.62+.38,0.,1.),oc=clamp(map(p+n*.022)/.022,0.,1.)*.6+.4;
+  float thin=1.-clamp(-map(p-n*.02)/.02,0.,1.);
+  vec3 col=c*(.22+1.05*df*df)*oc+c*thin*.28;
+  float fr=pow(1.-clamp(dot(N,E),0.,1.),4.);
+  float box=smoothstep(.55,.72,Q.y)*smoothstep(-.65,-.3,Q.x)*(1.-smoothstep(.3,.62,Q.x));      // the lamp, seen in the paint
+  float side=smoothstep(.72,.86,Q.x)*smoothstep(-.4,.1,Q.y)*.35;
+  col+=vec3(1.,.97,.92)*(box*.62+side+pow(max(dot(N,H),0.),90.)*.85)*(.35+.65*oc)+vec3(.55,.52,.5)*fr*.3*oc;
+  float fade=1.-smoothstep(.6,1.15,uS);
+  o=vec4(clamp(col*(.55+.45*uLight),0.,1.)*fade,fade);
+}`;
+const LAY_V = `#version 300 es
+in vec2 aQ;out vec2 vL;void main(){vL=aQ*.5+.5;gl_Position=vec4(aQ,0.,1.);}`;
+const LAY_F = `#version 300 es
+precision highp float;in vec2 vL;out vec4 o;uniform sampler2D uImg;void main(){o=texture(uImg,vL);}`;
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 // the bullet touches the first bag at s = 0, the last one at .12, the cloth at .2
 const slugAt = s => .4 - 2 * s;
 // clock of the paint: the bags open, boom, nearly stopped, then everything lands or falls
-const paintTime = s => s <= 0 ? 0 : s < .46 ? .046 * s / .46 : s < .62 ? .046 + .169 * Math.sin((s - .46) / .16 * Math.PI / 2) :
-  .215 + .085 * Math.min(1, (s - .62) / 1.1) + (s > 1.6 ? .82 * Math.pow(smooth(1.6, 3.1, s), 1.15) : 0);
+const paintTime = s => s <= 0 ? 0 : s < .27 ? 0 : s < .7 ? .215 * (1 - Math.pow(1 - (s - .27) / .43, 2.4)) :
+  .215 + .085 * Math.min(1, (s - .7) / 1.02) + (s > 1.6 ? .82 * Math.pow(smooth(1.6, 3.1, s), 1.15) : 0);
 const WAIT = 2.6, END = 3.55;
 
 class PaintBurst {
@@ -247,7 +304,7 @@ class PaintBurst {
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
       const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); }
       return { p, u }; };
-    this.face = prog(FACE_V, FACE_F); this.part = prog(PART_V, PART_F); this.fog = prog(FOG_V, FOG_F); this.jar = prog(JAR_V, JAR_F); this.slug = prog(SLUG_V, SLUG_F); this.gun = prog(GUN_V, GUN_F);
+    this.face = prog(FACE_V, FACE_F); this.part = prog(PART_V, PART_F); this.fog = prog(FOG_V, FOG_F); this.jar = prog(JAR_V, JAR_F); this.slug = prog(SLUG_V, SLUG_F); this.gun = prog(GUN_V, GUN_F); this.wet = prog(WET_V, WET_F); this.lay = prog(LAY_V, LAY_F);
     const buf = (p, name, data, size, stride, offset, div) => { if (data) { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); }
       const l = gl.getAttribLocation(p.p, name); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, offset); if (div) gl.vertexAttribDivisor(l, 1); };
     // shadow, four sides, front
@@ -272,8 +329,12 @@ class PaintBurst {
     this.vp = gl.createVertexArray(); gl.bindVertexArray(this.vp); buf(this.part, 'aQ', [-1, -1, 1, -1, -1, 1, 1, 1], 2, 8, 0); buf(this.part, 'aP', P, 4, 32, 0, 1); buf(this.part, 'aR', null, 4, 32, 16, 1);
     this.vf = gl.createVertexArray(); gl.bindVertexArray(this.vf); buf(this.fog, 'aQ', [-1, -1, 1, -1, -1, 1, 1, 1], 2, 8, 0);
     this.vj = gl.createVertexArray(); gl.bindVertexArray(this.vj); buf(this.jar, 'aQ', [-1, -1, 1, -1, -1, 1, 1, 1], 2, 8, 0);
-    for (const n of ['slug', 'gun']) { this['v' + n] = gl.createVertexArray(); gl.bindVertexArray(this['v' + n]); buf(this[n], 'aQ', [-1, -1, 1, -1, -1, 1, 1, 1], 2, 8, 0); }
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+    for (const n of ['slug', 'gun', 'wet', 'lay']) { this['v' + n] = gl.createVertexArray(); gl.bindVertexArray(this['v' + n]); buf(this[n], 'aQ', [-1, -1, 1, -1, -1, 1, 1, 1], 2, 8, 0); }
+    const M = 32, noise = new Uint8Array(M * M * M).map(() => rnd() * 256);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, M, M, M, 0, gl.RED, gl.UNSIGNED_BYTE, noise); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0);
+    this.imgTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.imgTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -304,17 +365,28 @@ class PaintBurst {
     const jars = this.jars && s < 1.9, shade = this.jars ? 1 - smooth(.05, .22, s) : 0, sway = Math.sin(t * 2.3) * .55 * Math.exp(-t * .5);
     const light = .87 + .13 * smooth(1.7, 2.9, s);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    const use = (p, more) => { gl.useProgram(p.p); const u = p.u, f = (n, x) => u[n] && gl.uniform1f(u[n], x);
+    const use = (p, more) => { gl.useProgram(p.p); const u = p.u; u.uN && gl.uniform1i(u.uN, 1); const f = (n, x) => u[n] && gl.uniform1f(u[n], x);
       gl.uniform2f(u.uC, ...this.c); gl.uniformMatrix3fv(u.uR, false, R); gl.uniform2f(u.uFit, ...this.fit); if (u.uPush) gl.uniform3f(u.uPush, -.36 * orbit * Math.min(1, 1.02 / this.fit[0]), 0, near * 1.6 - (hit > 0 ? Math.exp(-hit * 9) * .1 : 0));
       f('uD', 2.5); f('uT', T); f('uS', s); f('uLight', light); f('uFlash', flash); f('uMuz', muz); for (const n in more) f(n, more[n]); };
     use(this.face, { uOpen: smooth(.5, 1, s) , uEdge: this.frame, uIn: this.frame > .5 ? 1 - smooth(-this.wait - .01, -this.wait + .45, s) + smooth(2.95, 3.45, s) : 0, uSlit: this.slit ? 1 : 0, uJar: shade, uSway: sway });
     gl.bindVertexArray(this.va); gl.drawArrays(gl.TRIANGLES, 0, this.nv);
-    if (jars) { use(this.jar, { uSway: sway }); gl.bindVertexArray(this.vj); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 3); }
     const quad = (n, more) => { use(this[n], more); gl.bindVertexArray(this['v' + n]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     if (this.jars && s > -.65 && s < .7) quad('slug', { uZ: slugAt(s) });
+    if (jars) { use(this.jar, { uSway: sway }); gl.bindVertexArray(this.vj); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 3); }
     if (this.jars && s > -.65 && s < 1.6) quad('gun', {});
-    if (s > 0 && T < 1.3) { use(this.part, { uBlur: blur }); gl.bindVertexArray(this.vp); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.np);
-      use(this.fog, {}); gl.bindVertexArray(this.vf); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 6); }
+    if (s > 0 && T < 1.3) { use(this.part, { uBlur: blur }); gl.bindVertexArray(this.vp); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.np); }
+    if (this.jars && s > 0 && s < 1.15) this.drawWet(quad);
+    if (s > 0 && T < 1.3) {use(this.fog, {}); gl.bindVertexArray(this.vf); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 6); }
+  }
+  drawWet(quad) {
+    const gl = this.gl, k = .6, w = Math.ceil(this.canvas.width * k), h = Math.ceil(this.canvas.height * k);
+    if (!this.fbo) { this.fbo = gl.createFramebuffer(); this.fboTex = gl.createTexture(); }
+    if (this.fw !== w || this.fh !== h) { this.fw = w; this.fh = h; gl.bindTexture(gl.TEXTURE_2D, this.fboTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.fboTex, 0); gl.bindTexture(gl.TEXTURE_2D, this.imgTex); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT); quad('wet', {});
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.bindTexture(gl.TEXTURE_2D, this.fboTex); gl.useProgram(this.lay.p); gl.bindVertexArray(this.vlay); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindTexture(gl.TEXTURE_2D, this.imgTex);
   }
   play(speed = 1) {
     if (this.lost) return Promise.resolve();
