@@ -1,12 +1,12 @@
 <style>
 /* The shot (paint-burst-new.js). Until it starts: a blank canvas in the same place. While it plays: the photo, the 3D and the cm lines are hidden */
 [data-burst]>img{visibility:hidden}[data-burst=wait]::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:var(--edge,0px) solid #141312;background:radial-gradient(ellipse 90% 90% at 38% 30%,#e2dfdb,#898784) padding-box}
-.box[data-burst] .hung{opacity:0}.box .hung{transition:opacity .5s}.bang #mv,.bang .art,.bang .size,.bang .wait{opacity:0!important;pointer-events:none}
+.box[data-burst] .hung{opacity:0}.bang #mv,.bang .art,.bang .size,.bang .wait{opacity:0!important;pointer-events:none}
 </style>
 <script>
 // Plays the shot once per visit, then only with #replay and #slow. If it cannot run, or is not ready in 3 seconds, the normal photo is there
 {
-  const box=document.querySelector('[data-shot]'), wall=box.closest('.wall'), mv=box.querySelector('model-viewer');
+  const box=document.querySelector('[data-shot]'), wall=box.closest('.wall');
   let burst=null, end=0, loading=null, late=false, run=0;
   const key='shot '+location.pathname, visit={seen:()=>{try{return sessionStorage.getItem(key)}catch{return null}},mark:()=>{try{sessionStorage.setItem(key,'1')}catch{}}};      // a visit = this tab, until it is closed
   const photo=()=>{ delete box.dataset.burst; wall.classList.remove('bang'); };
@@ -17,9 +17,9 @@
     await file(); const d=box.dataset, b=await PaintBurst.create(box,{image:d.shot,center:d.center.split(' ').map(Number),frame:+d.frame||false,bags:d.bags!=='no'});
     if(!b) throw new Error('no shot'); end=b.t; burst=b;                 // a new one stands at its last moment: that is the length
   })();
-  // The painting has landed. The real one comes back under the last picture, which then fades: same place, same size
+  // The painting has landed. The photo comes back under the last picture, which then fades: same place, same size
   const land=async(n,now)=>{
-    const b=burst; wall.classList.remove('bang'); if(mv&&!now&&!wall.classList.contains('solid')) await new Promise(r=>mv.addEventListener('load',r,{once:true}));
+    const b=burst; wall.classList.remove('bang');
     if(!now) await sleep(450); if(n!==run) return;
     delete box.dataset.burst; b.canvas.style.transition='opacity .5s'; b.canvas.style.opacity=0;
     if(!document.getElementById('replay')){ await sleep(600); b.canvas.remove(); b.gl.getExtension('WEBGL_lose_context')?.loseContext(); }

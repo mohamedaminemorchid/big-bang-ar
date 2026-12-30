@@ -38,10 +38,15 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 .box{position:absolute;left:calc(50% - 12px);top:58px;width:calc(var(--ow)*var(--s));height:calc(var(--oh)*var(--s));translate:-50% 0}
 .hung{position:absolute;inset:0;box-shadow:calc(var(--u)*-30px) calc(var(--v)*-30px + 4px) 30px rgba(0,0,0,.72),calc(var(--u)*-9px) calc(var(--v)*-9px + 2px) 9px rgba(0,0,0,.6)}
 .box{--edge:calc((var(--ow) - var(--w))/2*var(--s))}
-.round .hung,.round .art,.round .still{border-radius:50%}
+.round .hung,.round .hung::before,.round .art,.round .still{border-radius:50%}
+/* The floating frame around the photo: the same colours as the last picture of the shot, with its dark gap */
+.framed .hung{--wood:#201f1d,#161513;background:linear-gradient(135deg,var(--wood))}.framed.white .hung{--wood:#f8f5ee,#e6e2d9}.framed.wood .hung{--wood:#97724b,#7f5d3b}
+.framed .hung::before{content:"";position:absolute;inset:calc(var(--edge) - var(--w)*.014*var(--s));background:#040403}.turned .hung,.turned .hung::before{background:none}
 .still,.art{position:absolute;inset:calc((var(--oh) - var(--h))/2*var(--s)) calc((var(--ow) - var(--w))/2*var(--s));width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));pointer-events:none}
-.art{opacity:0;transition:opacity .35s}.shown .art{opacity:1}.solid .still{opacity:0}
-#mv{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;opacity:0;transition:opacity .35s}.solid #mv{opacity:1}
+.art{opacity:0;transition:opacity .35s}.shown:is(.stands,.touched) .art{opacity:1}
+/* The photo is what people see. The 3D painting is paler, so it only shows while someone turns it, and in AR. It has to be there all the time, see-through, to feel the finger */
+.turned .still{opacity:0}
+#mv{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;opacity:0;transition:opacity .35s}.turned #mv,#mv[ar-status=session-started],#mv[ar-status=object-placed]{opacity:1;transition:none}.box:has(#mv:focus-visible){outline:3px solid;outline-offset:6px}
 .size{position:absolute;display:flex;align-items:center;font-size:15px;line-height:1.5;white-space:nowrap;pointer-events:none;transition:opacity .25s}.size i{background:currentColor;flex:none}.size i:nth-child(even){flex:1}
 .wide{left:calc((var(--ow) - var(--w))/2*var(--s));right:calc((var(--ow) - var(--w))/2*var(--s));top:-26px;height:13px}.wide i{width:1px;height:13px}.wide i:nth-child(even){height:1px}.wide span{padding:0 9px}
 .tall{top:calc((var(--oh) - var(--h))/2*var(--s));bottom:calc((var(--oh) - var(--h))/2*var(--s));right:-49px;width:44px;flex-direction:column}.tall i{height:1px;width:13px}.tall i:nth-child(even){width:1px}.tall span{padding:5px 0}
@@ -63,9 +68,8 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 /* 1 cm is .46% of the width: the sofa is 200 cm wide in the drawing */
 .true>div{--s:.46cqw;position:relative;height:calc(39.1cqw + 25px + max(106px,var(--oh)*var(--s) + 22px))}
 .true svg{position:absolute;left:4%;bottom:0;width:92%;height:auto}.true .box{left:50%;top:auto;bottom:calc(39.1cqw + 25px)}.true .hung{box-shadow:0 6px 12px rgba(0,0,0,.7)}
-.true model-viewer{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;pointer-events:none}
 .sofa p{margin-top:14px;font-size:17px;max-width:32em}.sofa p+p{margin-top:6px}
-.closer{padding-top:60px}.near{position:relative;margin-top:20px;aspect-ratio:1;overflow:hidden;background:var(--deep) no-repeat;background-size:330%}.near model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.near.solid model-viewer{opacity:1}
+.closer{padding-top:60px}.near{position:relative;margin-top:20px;aspect-ratio:1;overflow:hidden;background:var(--deep) no-repeat;background-size:330%}.near model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.near.turned model-viewer{opacity:1;transition:none}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}.tabs button{min-height:52px;border:0;padding:4px;background:transparent;color:#fff;font-size:16px;font-weight:500;cursor:pointer}.tabs [aria-pressed=true]{background:var(--copper)}
 .closer .tell{margin-top:14px;font-size:16px;font-weight:300;min-height:52px;max-width:30em}
 
@@ -89,12 +93,12 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 </style>
 
 </head>
-<body style="--w:80.0;--h:80.0;--ow:88.4;--oh:88.4;--view:128.18">
+<body class="framed black" style="--w:80.0;--h:80.0;--ow:88.4;--oh:88.4;--view:128.18">
 <main>
 <section class="wall born" id="wall" data-src="model.glb">
 <header class="top"><img src="../../signature-light.png" alt="Gabriele Maquignaz"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
 <div class="stage">
-<div class="box" data-shot="poster.jpg" data-center="0.487 0.436" data-frame="0.05250"><div class="hung"></div><img class="still" src="poster.jpg" alt="Big Bang, Gabriele Maquignaz. Black and red burst around a slit and a bullet hole">
+<div class="box" data-shot="poster.jpg" data-center="0.487 0.436" data-frame="0.05250"><div class="hung"></div><img class="still" src="poster.jpg" srcset="poster.jpg 900w, photo.jpg 2048w" sizes="(min-width:900px) and (min-height:500px) 55vh, 268px" alt="Big Bang, Gabriele Maquignaz. Black and red burst around a slit and a bullet hole">
 <model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="Big Bang by Gabriele Maquignaz. Black and red burst around a slit and a bullet hole" loading="eager"
  ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
  camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" field-of-view="20deg" min-field-of-view="10deg" camera-target="0m 0m 0.0275m" camera-orbit="0deg 90deg 3.6622m" min-camera-orbit="-60deg 50deg 0.05m" max-camera-orbit="60deg 130deg 99m"
@@ -106,12 +110,12 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 <style>
 /* The shot (paint-burst-new.js). Until it starts: a blank canvas in the same place. While it plays: the photo, the 3D and the cm lines are hidden */
 [data-burst]>img{visibility:hidden}[data-burst=wait]::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:var(--edge,0px) solid #141312;background:radial-gradient(ellipse 90% 90% at 38% 30%,#e2dfdb,#898784) padding-box}
-.box[data-burst] .hung{opacity:0}.box .hung{transition:opacity .5s}.bang #mv,.bang .art,.bang .size,.bang .wait{opacity:0!important;pointer-events:none}
+.box[data-burst] .hung{opacity:0}.bang #mv,.bang .art,.bang .size,.bang .wait{opacity:0!important;pointer-events:none}
 </style>
 <script>
 // Plays the shot once per visit, then only with #replay and #slow. If it cannot run, or is not ready in 3 seconds, the normal photo is there
 {
-  const box=document.querySelector('[data-shot]'), wall=box.closest('.wall'), mv=box.querySelector('model-viewer');
+  const box=document.querySelector('[data-shot]'), wall=box.closest('.wall');
   let burst=null, end=0, loading=null, late=false, run=0;
   const key='shot '+location.pathname, visit={seen:()=>{try{return sessionStorage.getItem(key)}catch{return null}},mark:()=>{try{sessionStorage.setItem(key,'1')}catch{}}};      // a visit = this tab, until it is closed
   const photo=()=>{ delete box.dataset.burst; wall.classList.remove('bang'); };
@@ -122,9 +126,9 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
     await file(); const d=box.dataset, b=await PaintBurst.create(box,{image:d.shot,center:d.center.split(' ').map(Number),frame:+d.frame||false,bags:d.bags!=='no'});
     if(!b) throw new Error('no shot'); end=b.t; burst=b;                 // a new one stands at its last moment: that is the length
   })();
-  // The painting has landed. The real one comes back under the last picture, which then fades: same place, same size
+  // The painting has landed. The photo comes back under the last picture, which then fades: same place, same size
   const land=async(n,now)=>{
-    const b=burst; wall.classList.remove('bang'); if(mv&&!now&&!wall.classList.contains('solid')) await new Promise(r=>mv.addEventListener('load',r,{once:true}));
+    const b=burst; wall.classList.remove('bang');
     if(!now) await sleep(450); if(n!==run) return;
     delete box.dataset.burst; b.canvas.style.transition='opacity .5s'; b.canvas.style.opacity=0;
     if(!document.getElementById('replay')){ await sleep(600); b.canvas.remove(); b.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
@@ -152,7 +156,7 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 }
 </script>
 <div class="lampdot" aria-hidden="true"></div>
-<p class="wait" id="wait" role="status" data-it="Carico il quadro…">Loading the painting…</p>
+<p class="wait" id="wait" role="status" data-it="Preparo la vista 3D…">Preparing the 3D view…</p>
 </div>
 <div class="col name"><h1 data-it="">Big Bang</h1><p class="by">Gabriele Maquignaz, 2023</p>
 <div class="acts">
@@ -167,8 +171,7 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 
 <section class="col sofa">
 <h2 data-it="Sopra un divano di due metri">Above a two-metre sofa</h2>
-<div class="true"><div><div class="box"><div class="hung"></div><img class="still" src="poster.jpg" alt="The painting above a sofa, drawn to scale" data-it-alt="Il quadro sopra un divano, in scala">
-<model-viewer class="small" src="model.glb" alt="" aria-hidden="true" loading="lazy" field-of-view="20deg" min-field-of-view="10deg" camera-target="0m 0m 0.0275m" camera-orbit="0deg 90deg 3.6622m" min-camera-orbit="auto auto 0.05m" max-camera-orbit="auto auto 99m" shadow-intensity="0" exposure="1.05" environment-image="neutral" interaction-prompt="none"></model-viewer></div>
+<div class="true"><div><div class="box"><div class="hung"></div><img class="still" src="poster.jpg" alt="The painting above a sofa, drawn to scale" data-it-alt="Il quadro sopra un divano, in scala"></div>
 <svg aria-hidden="true" viewBox="0 0 200 85" fill="#35312e" stroke="#a79d93"><path d="M18 40V13q0-7 7-7h150q7 0 7 7v27z"/><path d="M100 6v34" fill="none"/><path d="M17 40h166v25H17z"/><path d="M100 40v25" fill="none"/><path d="M2 78V37q0-9 8-9t8 9v41zM182 78V37q0-9 8-9t8 9v41z"/><path d="M18 65h164v13H18z"/><path d="M9 78v6M191 78v6" fill="none" stroke-width="3"/></svg></div></div>
 <p>80 × 80 cm<span data-it=", in cornice a cassetta nera">, in a black floating frame</span>. <span data-it="Sul telefono appare in questa misura reale.">On your phone it appears at this real size.</span></p>
 <p>Mixed media, shot on canvas</p><p>Big Bang: the birth of space-time</p><p>Boutique Art Gallery, Breuil-Cervinia</p>
@@ -235,7 +238,7 @@ let T;
   mv.addEventListener('error',photo);
   mv.addEventListener('progress',()=>{ clearTimeout(stuck); if(!mv.loaded) stuck=setTimeout(photo,20000); });
   mv.addEventListener('load',()=>{ clearTimeout(stuck); wall.classList.add('solid'); });
-  mv.addEventListener('progress',e=>{ wait.textContent=T('Loading the painting… ','Carico il quadro… ')+Math.round(e.detail.totalProgress*100)+'%'; });
+  mv.addEventListener('progress',e=>{ wait.textContent=T('Preparing the 3D view… ','Preparo la vista 3D… ')+Math.round(e.detail.totalProgress*100)+'%'; });
   mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed') noAR(); });
   // The video of the shot: when it ends or is closed, the shot plays again on the page
   const film=document.getElementById('film');
@@ -256,7 +259,7 @@ let T;
   go.addEventListener('click',()=>{ if(mv.canActivateAR&&!memo.get()){ if(android) mv.shadowIntensity=.6; mv.activateAR(); } else if(phone) camera(); else note.style.display='block'; });
   mv.addEventListener('ar-status',e=>{ if(['not-presenting','failed'].includes(e.detail.status)) mv.shadowIntensity=0; });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) mv.shadowIntensity=0; });
-  // Drag to turn the painting. Its shadow turns with it. Let go, and it hangs straight again
+  // The page shows the photo. Drag, and the 3D painting takes its place and turns, with its shadow. Let go, and it hangs straight again: the photo is back
   const hung=wall.querySelector('.hung'), stage=wall.querySelector('.stage'), deg=180/Math.PI; let timer, touching=false, flip=false;
   function home(){ flip=!flip; mv.cameraOrbit=(flip?'0.001deg':'0deg')+' 90deg '+far; }
   const later=()=>{ clearTimeout(timer); timer=setTimeout(()=>touching?later():home(),1800); };
@@ -268,18 +271,19 @@ let T;
     if(e.detail.source==='user-interaction') later();
   });
   wall.addEventListener('light',()=>{ clearTimeout(timer); home(); });
-  for(const v of document.querySelectorAll('.small,#near')) v.addEventListener('load',()=>v.parentElement.classList.add('solid'));
-  // Come closer: the camera goes to a place on the same 3D painting
+  // Come closer: a part of the sharp photo. Drag, and the 3D painting at the same place turns. The next tap on a button brings the photo back
   const near=document.getElementById('near');
   if(near){
-    const tabs=[...document.querySelectorAll('.tabs button')], tell=document.querySelector('.tell'), box=near.parentElement, W=+document.body.style.getPropertyValue('--w')/100, H=+document.body.style.getPropertyValue('--h')/100;
+    const tabs=[...document.querySelectorAll('.tabs button')], tell=document.querySelector('.tell'), box=near.parentElement, straight='0deg 90deg ', W=+document.body.style.getPropertyValue('--w')/100, H=+document.body.style.getPropertyValue('--h')/100;
     const look=t=>{
       const x=t.dataset.x/100, y=t.dataset.y/100; for(const o of tabs) o.setAttribute('aria-pressed',o===t);
       tell.textContent=document.documentElement.lang==='it'&&t.dataset.tellIt||t.dataset.tell; near.setAttribute('alt',tell.textContent);
-      near.cameraTarget=`${(x-.5)*W}m ${(.5-y)*H}m ${near.dataset.front}m`; near.cameraOrbit=`${x>.35?-9:9}deg ${y>.6?84:94}deg ${near.dataset.wide/t.dataset.zoom}m`; box.style.backgroundSize=t.dataset.zoom*100+'%';
-      const part=1/t.dataset.zoom, tall=part*W/H, at=(c,p)=>Math.min(100,Math.max(0,(c-p/2)/(1-p)*100)); box.style.backgroundPosition=`${at(x,part)}% ${at(y,tall)}%`;    // the photo, until the 3D is there
+      near.cameraTarget=`${(x-.5)*W}m ${(.5-y)*H}m ${near.dataset.front}m`; near.cameraOrbit=straight+near.dataset.wide/t.dataset.zoom+'m'; if(box.classList.contains('turned')) near.jumpCameraToGoal(); box.classList.remove('turned'); box.style.backgroundSize=t.dataset.zoom*100+'%';
+      const part=1/t.dataset.zoom, tall=part*W/H, at=(c,p)=>Math.min(100,Math.max(0,(c-p/2)/(1-p)*100)); box.style.backgroundPosition=`${at(x,part)}% ${at(y,tall)}%`;
     };
     for(const t of tabs) t.addEventListener('click',()=>look(t)); look(tabs[0]);
+    near.addEventListener('camera-change',e=>{ if(e.detail.source==='user-interaction') box.classList.add('turned'); });
+    new IntersectionObserver((seen,o)=>{ if(seen.some(s=>s.isIntersecting)){ o.disconnect(); const p=new Image(); p.onload=()=>{ box.style.backgroundImage='url(photo.jpg)'; }; p.src='photo.jpg'; } },{rootMargin:'600px'}).observe(box);      // the sharp photo, only when the visitor comes near
   }
 }
 </script>

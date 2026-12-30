@@ -91,7 +91,8 @@ export async function light(wall, make = painting) {
 
   function toggle() {
     on = !on; tour = on && !calm ? performance.now() : 0; held = false; if (!on) aim = { ...lamp };
-    wall.classList.toggle('lit', on); button.setAttribute('aria-pressed', on); panel.hidden = !on;
+    wall.classList.toggle('lit', on); wall.classList.add('touched');     // from now on the painting is shown in the light of the lamp
+    button.setAttribute('aria-pressed', on); panel.hidden = !on;
     button.textContent = on ? T('Leave the light here', 'Lascia la luce qui') : T('Touch the light', 'Tocca la luce');
     wall.dispatchEvent(new CustomEvent('light', { detail: on })); wake();
   }

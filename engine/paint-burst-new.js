@@ -285,7 +285,9 @@ class PaintBurst {
   size() {
     const b = this.box.clientWidth, r = this.box.getBoundingClientRect(), mid = r.left + r.width / 2, vw = document.documentElement.clientWidth;
     this.w = Math.min(b * this.reach[0], 2 * Math.min(mid, vw - mid)); this.h = b * this.reach[1];   // never wider than the screen
-    const d = Math.min(devicePixelRatio || 1, 2); this.canvas.width = this.w * d; this.canvas.height = this.h * d; this.canvas.style.width = this.w + 'px'; this.canvas.style.height = this.h + 'px';
+    // while it moves, at most this.budget points per picture; the still picture at the end is full quality
+    const full = Math.min(devicePixelRatio || 1, 2), d = this.moving ? Math.min(full, Math.sqrt(this.budget / (this.w * this.h))) : full;
+    this.canvas.width = this.w * d; this.canvas.height = this.h * d; this.canvas.style.width = this.w + 'px'; this.canvas.style.height = this.h + 'px';
     // smoke, threads and drops fade out before the layer ends, never cut in a line
     const side = this.w < vw - 2 ? 9 : 0, m = `linear-gradient(to right,transparent,#000 ${side}%,#000 ${100 - side}%,transparent),linear-gradient(to bottom,transparent,#000 20%,#000 90%,transparent)`;
     this.canvas.style.webkitMaskImage = this.canvas.style.maskImage = m; this.canvas.style.webkitMaskComposite = 'source-in'; this.canvas.style.maskComposite = 'intersect';
@@ -317,9 +319,11 @@ class PaintBurst {
   play(speed = 1) {
     if (this.lost) return Promise.resolve();
     cancelAnimationFrame(this.id); this.done?.();
-    return new Promise(ok => { this.done = ok; let t = 0, last = 0;
-      const step = now => { t += last ? Math.min(.034, (now - last) / 1000) * speed : 0; last = now;   // a slow phone plays slower, it never skips the shot
-        this.draw(Math.min(t, this.wait + END)); if (t < this.wait + END) this.id = requestAnimationFrame(step); else ok(); };
+    return new Promise(ok => { this.done = ok; let t = 0, last = 0, n = 0, sum = 0; this.moving = true; this.budget ??= 1.7e6; this.size();
+      const step = now => { t += last ? Math.min(.034, (now - last) / 1000) * speed : 0; 
+        if (last && ++n > 6) { sum += now - last; if (n === 24) { if (sum / 18 > 20 && this.budget > 5e5) { this.budget *= .62; this.size(); } n = sum = 0; } }   // too slow: draw fewer points
+        last = now;   // a slow phone plays slower, it never skips the shot
+        this.draw(Math.min(t, this.wait + END)); if (t < this.wait + END) this.id = requestAnimationFrame(step); else { this.moving = false; this.size(); this.draw(this.wait + END); ok(); } };
       this.draw(0); this.id = requestAnimationFrame(step); });
   }
 }

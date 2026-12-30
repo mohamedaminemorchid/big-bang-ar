@@ -14,7 +14,7 @@ This repository is public. Never commit private notes, prices, client names or p
 artworks/<name>/  photos + info.txt        <- the only thing a person edits
       |  engine/build.py  (runs on GitHub after each push)
       v
-works/<name>/     index.html, model.glb, model.usdz, poster.jpg, QR code
+works/<name>/     index.html, model.glb, model.usdz, poster.jpg, photo.jpg, QR code
       |  GitHub Pages
       v
 phone             iPhone: Quick Look | Android: WebXR or Scene Viewer | no AR: camera view
@@ -98,6 +98,8 @@ AR needs HTTPS, so test AR on the live site. The local page is enough for 3D, te
 **All pages: one look (`engine/parts/look.html`)**
 - It follows "Painting page, his website style" in the design file from 28 December: dark warm wall `#1b1b1b`, copper `#86654a`, lamp `#ffe9c9`, titles in Playfair Display with a thin cross line, text in Poppins (both in `engine/font/`, with their licences). Every page uses it. Change colours, fonts and buttons only there, so the pages stay the same.
 - `engine/light.js` moves the lamp. It writes `--u` and `--v`, and the CSS makes the shadow and the light on the wall from them.
+- On a painting page people see the photo, not the 3D: the 3D is about 20 of 255 paler and its black frame looks grey. The 3D is there but see-through (`opacity: 0`), so it feels the finger. It shows only while someone turns it (`turned`) and in AR. The frame around the photo is CSS, in the colours of the last picture of the shot. The lamp picture shows only after "Touch the light" (`touched`).
+- `photo.jpg` (2048 px or less, never enlarged) is for sharp screens and "Come closer". `poster.jpg` (900 px) is for everything else.
 - The painting must be exactly as big as its measurement lines. `cameras()` in `build.py` works out where the 3D view stands. Keep the `99m` limit in `max-camera-orbit`: with `auto` the painting was 6% too big.
 - The sofa is drawn at scale: 1 cm is .46% of the width.
 - `look_1`, `look_2`... in `info.txt` make the "Come closer" part. Write only what everyone can see.
@@ -117,6 +119,7 @@ AR needs HTTPS, so test AR on the live site. The local page is enough for 3D, te
 - `works/<name>/walk.webp` holds 24 pictures of a sculpture from the side to the other side, so it turns as the visitor walks past. The engine makes it.
 - Never hide a picture without a way back. The page was black once because of that. The shot hides the photo, so `shot.html` brings it back when: the phone has no WebGL2 or uses "less motion", the file is missing, nothing is ready after 3 seconds, or the animation stops moving.
 - The shot plays by itself once per visit (one browser tab, `sessionStorage`), counted for each page. After that only "Replay the shot" and "Slow motion" on the painting page play it, and the effect file is not even downloaded before a tap.
+- The effect draws fewer points while it moves and full quality at the end. Measured on 30 December, M1 Mac, 1440 x 900 at x2, Safari's engine: about 60 frames per second, 33 before.
 - The home page plays it without paint bags (`data-bags="no"`, written by `build.py`) and without a frame.
 - A painting with a shot has the class `born`: on a computer it is 60% of the screen height, with the light behind it and the buttons beside the title. The other paintings keep the normal size.
 - The shot needs `burst_center` in `info.txt` and a square painting. The end picture and the real one must be at the same place: `data-frame` is the frame edge divided by the width. The closed cut in `paint-burst-new.js` is drawn for the Big Bang of 2023; for another painting use `slit: false`.

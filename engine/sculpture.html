@@ -18,7 +18,7 @@ body{--room-h:clamp(240px,100svh - 372px,470px);--first:min(268px/var(--ow),(var
 .stands.shown .standing,.solid>.standing{opacity:0;transition:opacity 0s .4s}.stands .tall{top:0;bottom:0}
 .scale>div{--s:min(var(--first),226px/max(var(--oh),var(--th)),92cqw/(var(--ow) + var(--tw) + 5));height:calc(max(var(--oh),var(--th))*var(--s) + 12px)}
 .scale .box{left:calc(50% - (var(--tw) + 5)/2*var(--s));bottom:0}.scale svg{left:calc(50% + (var(--ow) + 5)/2*var(--s));width:calc(var(--tw)*var(--s));height:calc(var(--th)*var(--s));translate:-50% 0;overflow:visible}.scale svg path{vector-effect:non-scaling-stroke;stroke-width:1.5}
-.scale model-viewer{opacity:0;transition:opacity .35s}.scale .solid model-viewer{opacity:1}
+.scale model-viewer{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;pointer-events:none;opacity:0;transition:opacity .35s}.scale .solid model-viewer{opacity:1}
 .around .near{background:radial-gradient(circle at 34% 24%,#716a63 0,#45413d 45%,#26231f 100%)}.around #mv{inset:0;width:100%;height:100%;translate:none;cursor:grab}
 .around .near .standing{--s:calc(min(100vw - 40px,480px)*.72/var(--ow));left:50%;bottom:24%}.around .tell{min-height:0}
 </style>

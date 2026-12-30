@@ -220,7 +220,7 @@ def write_page(slug, info, relief, video, cfg, out):
          "phone_link": re.sub(r"[^\d+]", "", cfg.get("phone", "")), "video_kind": kind, "video_src": address,
          "burst": info.get("burst_center", ""), "edge": f"{(4.2 if info['frame'] not in ('none', 'own') else 0) / info['width_cm']:.5f}",
          "light_note": "" if real else "The relief is estimated from one photo", "light_note_it": "" if real else "Il rilievo è stimato da una sola foto",
-         "byline": info["artist"] + (f", {info['year']}" if info["year"] else "")}
+         "poster_px": Image.open(out / "poster.jpg").width, "photo_px": Image.open(out / "photo.jpg").width, "byline": info["artist"] + (f", {info['year']}" if info["year"] else "")}
     esc = lambda t: html.escape(str(t), quote=True)
     tabs = "".join(f'<button type="button" aria-pressed="false" data-x="{x:g}" data-y="{y:g}" data-zoom="{zoom:g}" data-tell="{esc(tell)}" data-tell-it="{esc(tell_it)}" data-it="{esc(name_it)}">{esc(name)}</button>' for name, x, y, zoom, tell, name_it, tell_it in info["looks"])
     (out / "index.html").write_text(fill("page.html", v).replace("<!--LOOKS-->", tabs), encoding="utf-8")
@@ -319,8 +319,10 @@ def main():
             stamp, mark = out / "build.json", h.hexdigest()[:16]
             old = json.loads(stamp.read_text()) if stamp.exists() else {}
             if "--all" in sys.argv or old.get("mark") != mark or not all((out / n).exists() for n in ("model.glb", "model.usdz", "poster.jpg")):
-                old = {"mark": mark, "relief": model.make(front, sides, info, out)}
+                old = {"mark": mark, "relief": model.make(front, sides, info, out)}; (out / "photo.jpg").unlink(missing_ok=True)
                 stamp.write_text(json.dumps(old, indent=1) + "\n")
+            if not (out / "photo.jpg").exists():        # the sharp photo, for large screens and "Come closer". Never enlarged
+                (out / "photo.jpg").write_bytes(model.jpg(model.fit(front, info["width_cm"], info["height_cm"], min(2048, max(front.shape[:2]))), 82))
             (out / "video.mp4").unlink(missing_ok=True)
             if video:
                 shutil.copyfile(video, out / "video.mp4")

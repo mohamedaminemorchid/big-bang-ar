@@ -28,10 +28,15 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 .box{position:absolute;left:calc(50% - 12px);top:58px;width:calc(var(--ow)*var(--s));height:calc(var(--oh)*var(--s));translate:-50% 0}
 .hung{position:absolute;inset:0;box-shadow:calc(var(--u)*-30px) calc(var(--v)*-30px + 4px) 30px rgba(0,0,0,.72),calc(var(--u)*-9px) calc(var(--v)*-9px + 2px) 9px rgba(0,0,0,.6)}
 .box{--edge:calc((var(--ow) - var(--w))/2*var(--s))}
-.round .hung,.round .art,.round .still{border-radius:50%}
+.round .hung,.round .hung::before,.round .art,.round .still{border-radius:50%}
+/* The floating frame around the photo: the same colours as the last picture of the shot, with its dark gap */
+.framed .hung{--wood:#201f1d,#161513;background:linear-gradient(135deg,var(--wood))}.framed.white .hung{--wood:#f8f5ee,#e6e2d9}.framed.wood .hung{--wood:#97724b,#7f5d3b}
+.framed .hung::before{content:"";position:absolute;inset:calc(var(--edge) - var(--w)*.014*var(--s));background:#040403}.turned .hung,.turned .hung::before{background:none}
 .still,.art{position:absolute;inset:calc((var(--oh) - var(--h))/2*var(--s)) calc((var(--ow) - var(--w))/2*var(--s));width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));pointer-events:none}
-.art{opacity:0;transition:opacity .35s}.shown .art{opacity:1}.solid .still{opacity:0}
-#mv{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;opacity:0;transition:opacity .35s}.solid #mv{opacity:1}
+.art{opacity:0;transition:opacity .35s}.shown:is(.stands,.touched) .art{opacity:1}
+/* The photo is what people see. The 3D painting is paler, so it only shows while someone turns it, and in AR. It has to be there all the time, see-through, to feel the finger */
+.turned .still{opacity:0}
+#mv{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;opacity:0;transition:opacity .35s}.turned #mv,#mv[ar-status=session-started],#mv[ar-status=object-placed]{opacity:1;transition:none}.box:has(#mv:focus-visible){outline:3px solid;outline-offset:6px}
 .size{position:absolute;display:flex;align-items:center;font-size:15px;line-height:1.5;white-space:nowrap;pointer-events:none;transition:opacity .25s}.size i{background:currentColor;flex:none}.size i:nth-child(even){flex:1}
 .wide{left:calc((var(--ow) - var(--w))/2*var(--s));right:calc((var(--ow) - var(--w))/2*var(--s));top:-26px;height:13px}.wide i{width:1px;height:13px}.wide i:nth-child(even){height:1px}.wide span{padding:0 9px}
 .tall{top:calc((var(--oh) - var(--h))/2*var(--s));bottom:calc((var(--oh) - var(--h))/2*var(--s));right:-49px;width:44px;flex-direction:column}.tall i{height:1px;width:13px}.tall i:nth-child(even){width:1px}.tall span{padding:5px 0}
@@ -53,9 +58,8 @@ h2{font-size:32px;text-wrap:balance}.sofa h2{font-size:28px}
 /* 1 cm is .46% of the width: the sofa is 200 cm wide in the drawing */
 .true>div{--s:.46cqw;position:relative;height:calc(39.1cqw + 25px + max(106px,var(--oh)*var(--s) + 22px))}
 .true svg{position:absolute;left:4%;bottom:0;width:92%;height:auto}.true .box{left:50%;top:auto;bottom:calc(39.1cqw + 25px)}.true .hung{box-shadow:0 6px 12px rgba(0,0,0,.7)}
-.true model-viewer{position:absolute;left:50%;top:50%;width:calc(var(--view)*1.2*var(--s));height:calc(var(--view)*var(--s));translate:-50% -50%;pointer-events:none}
 .sofa p{margin-top:14px;font-size:17px;max-width:32em}.sofa p+p{margin-top:6px}
-.closer{padding-top:60px}.near{position:relative;margin-top:20px;aspect-ratio:1;overflow:hidden;background:var(--deep) no-repeat;background-size:330%}.near model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.near.solid model-viewer{opacity:1}
+.closer{padding-top:60px}.near{position:relative;margin-top:20px;aspect-ratio:1;overflow:hidden;background:var(--deep) no-repeat;background-size:330%}.near model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.near.turned model-viewer{opacity:1;transition:none}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}.tabs button{min-height:52px;border:0;padding:4px;background:transparent;color:#fff;font-size:16px;font-weight:500;cursor:pointer}.tabs [aria-pressed=true]{background:var(--copper)}
 .closer .tell{margin-top:14px;font-size:16px;font-weight:300;min-height:52px;max-width:30em}
 
