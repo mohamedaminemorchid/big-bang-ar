@@ -15,7 +15,7 @@
 <section class="wall{{#round}} round{{/round}}{{#burst}} born{{/burst}}" id="wall" data-src="model.glb">
 <header class="top"><img src="../../signature-light.png" alt="{{artist}}"><a href="../../#gallery" data-it="Tutte le opere">All works</a></header>
 <div class="stage">
-<div class="box"{{#burst}} data-shot="poster.jpg" data-center="{{burst}}" data-frame="{{edge}}"{{/burst}}><div class="hung"></div><img class="still" src="poster.jpg" srcset="poster.jpg {{poster_px}}w, photo.jpg {{photo_px}}w" sizes="{{#burst}}(min-width:900px) and (min-height:500px) 55vh, {{/burst}}268px" alt="{{title}}, {{artist}}. {{description}}">
+<div class="box"{{#burst}} data-shot="poster.jpg" data-center="{{burst}}" data-frame="{{edge}}"{{/burst}}><div class="hung"></div><img class="still" src="poster.jpg" {{#burst}}data-{{/burst}}srcset="poster.jpg {{poster_px}}w, photo.jpg {{photo_px}}w" sizes="{{#burst}}(min-width:900px) and (min-height:500px) 55vh, {{/burst}}268px" alt="{{title}}, {{artist}}. {{description}}">
 <model-viewer id="mv" src="model.glb" ios-src="model.usdz" alt="{{title}} by {{artist}}. {{description}}" loading="eager"
  ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
  camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" field-of-view="20deg" min-field-of-view="10deg" camera-target="0m 0m {{mid_m}}m" camera-orbit="0deg 90deg {{radius_m}}m" min-camera-orbit="-60deg 50deg 0.05m" max-camera-orbit="60deg 130deg 99m"

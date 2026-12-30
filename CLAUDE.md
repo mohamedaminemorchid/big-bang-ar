@@ -118,9 +118,11 @@ AR needs HTTPS, so test AR on the live site. The local page is enough for 3D, te
 - Paintings hang on the wall, sculptures stand on a plinth. The order is: a painting with `paint_burst`, other paintings, sculptures.
 - `works/<name>/walk.webp` holds 24 pictures of a sculpture from the side to the other side, so it turns as the visitor walks past. The engine makes it.
 - Never hide a picture without a way back. The page was black once because of that. The shot hides the photo, so `shot.html` brings it back when: the phone has no WebGL2 or uses "less motion", the file is missing, nothing is ready after 3 seconds, or the animation stops moving.
-- The shot plays by itself once per visit (one browser tab, `sessionStorage`), counted for each page. After that only "Replay the shot" and "Slow motion" on the painting page play it, and the effect file is not even downloaded before a tap.
+- The shot plays by itself once per visit (one browser tab, `sessionStorage`), counted for each page. After that only "Replay the shot" (both pages) and "Slow motion" (painting page) play it, and the effect file is not even downloaded before a tap.
 - The effect draws fewer points while it moves and full quality at the end. Measured on 30 December, M1 Mac, 1440 x 900 at x2, Safari's engine: about 60 frames per second, 33 before.
-- The home page plays it without paint bags (`data-bags="no"`, written by `build.py`) and without a frame.
+- The home page plays the same full shot as the painting page, with bags, bullet and frame, and has its own "Replay the shot".
+- In a background tab, or when Safari opens a page early, the animation stands still. So the shot waits until the page is really seen, and counts as played only when it has landed.
+- Slow connection: after 3 seconds the photo shows. The shot still plays when it is ready, up to 9 seconds later, if the visitor has not touched the page. `photo.jpg` loads only after the shot (`data-srcset`).
 - A painting with a shot has the class `born`: on a computer it is 60% of the screen height, with the light behind it and the buttons beside the title. The other paintings keep the normal size.
 - The shot needs `burst_center` in `info.txt` and a square painting. The end picture and the real one must be at the same place: `data-frame` is the frame edge divided by the width. The closed cut in `paint-burst-new.js` is drawn for the Big Bang of 2023; for another painting use `slit: false`.
 - The quote has its source in `artist.txt` (`quote_link`) and on the page. No source, no quote.

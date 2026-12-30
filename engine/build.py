@@ -265,8 +265,9 @@ def write_home(done, cfg):
     boom, burst, flat = "", "", [d for d in done if d[1]["shape"] != "sculpture"]
     if flat:
         s, i = flat[0]; burst = s if i.get("burst_center") else ""; w, h = Image.open(ROOT / "works" / s / "poster.jpg").size
-        shot = f' data-shot="works/{s}/poster.jpg" data-center="{i["burst_center"]}" data-bags="no"' if burst else ""
-        boom = f'<div class="boom" style="--r:{w / h:.4f}"{shot}><img class="photo" src="works/{s}/poster.jpg" width="{w}" height="{h}" alt="{html.escape(i["title"] + ", " + i["artist"], quote=True)}"></div>'
+        edge = 4.2 if i["frame"] not in ("none", "own") else 0; ow, oh = i["width_cm"] + 2 * edge, i["height_cm"] + 2 * edge; sharp = Image.open(ROOT / "works" / s / "photo.jpg").width
+        shot = f' data-shot="works/{s}/poster.jpg" data-center="{i["burst_center"]}" data-frame="{edge / i["width_cm"]:.5f}"' if burst else ""
+        boom = f'<div class="boom{f" framed {i['frame']}" if edge else ""}{" round" if i["shape"] == "round" else ""}" style="--r:{ow / oh:.4f};--w:{i["width_cm"]:g};--h:{i["height_cm"]:g};--ow:{ow:g};--oh:{oh:g}"{shot}><div class="hung"></div><img class="still" src="works/{s}/poster.jpg" {"data-" if burst else ""}srcset="works/{s}/poster.jpg {w}w, works/{s}/photo.jpg {sharp}w" sizes="(min-width:900px) 550px, 400px" alt="{html.escape(i["title"] + ", " + i["artist"], quote=True)}"></div>'
     works = len(done)
     values = {**cfg, **artist, **{k: quote(t) for k, t in (("whatsapp_text", f"Hello, I'm interested in the works of {done[0][1]['artist']}."), ("whatsapp_text_it", f"Buongiorno, mi interessano le opere di {done[0][1]['artist']}."))} } if works else {**cfg, **artist}
     values |= {"only": done[0][0] if works == 1 else "", "many": works > 1, "artist": done[0][1]["artist"] if works else "", "works": works, "burst": burst, "widest": f"{max([w for w, _ in sizes] or [60]):g}", "tallest": f"{max([h for _, h in sizes] or [60]):g}", "demo": any(i["demo"] for _, i in done),
